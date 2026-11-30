@@ -201,6 +201,18 @@
   if (openInviteBtn) {
     openInviteBtn.addEventListener('click', openInvitation);
   }
+
+  const reopenCoverBtn = document.getElementById('reopenCoverBtn');
+  if (reopenCoverBtn && coverOverlay) {
+    reopenCoverBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      coverOverlay.removeAttribute('hidden');
+      requestAnimationFrame(() => {
+        coverOverlay.classList.remove('is-hidden');
+        document.body.classList.add('cover-locked');
+      });
+    });
+  }
   // Allow pressing Enter on cover
   if (params.get('open') === '1') {
     document.body.classList.remove('cover-locked');
