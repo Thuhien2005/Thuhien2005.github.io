@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thiệp Mời Tốt Nghiệp | Trần Thị Thu Hiền · UTH 2026</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến chung vui trong Lễ Tốt Nghiệp Cử Nhân của Trần Thị Thu Hiền — Hệ thống thông tin quản lý, Đại học Giao thông vận tải TP.HCM (UTH) · 16:00 ngày 27/12/2026.">
+  <meta name="theme-color" content="#EBF5FF">
+
+  <!-- Open Graph / Social Preview (Zalo, Facebook, Messenger) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thiệp Mời Tốt Nghiệp — Trần Thị Thu Hiền (UTH 2026)">
+  <meta property="og:description" content="16:00 · Chủ Nhật 27/12/2026 tại Sân Trường CS1 — Đại học Giao thông vận tải TP.HCM (UTH). Nhấn để mở thiệp mời cá nhân của bạn!">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cover-locked">
+  <!-- Ambient Pastel Background Blobs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-butter"></span>
+    <span class="blob blob-mist"></span>
+  </div>
+
+  <!-- Confetti Canvas (subtle celebration on open & wish submit) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== OPENING CUTE ANNOUNCEMENT COVER ==================== -->
+  <div id="coverOverlay" class="cover-overlay" role="dialog" aria-modal="true" aria-labelledby="coverGuestName">
+    <div class="cover-card cover-cute">
+      <div class="cover-noti-pill">
+        <span class="noti-dot" aria-hidden="true"></span>
+        <span id="coverNotiText">TING TING · BẠN CÓ 1 LÁ THƯ MỚI 💌</span>
+      </div>
+
+      <div class="cover-avatar-wrap">
+        <div class="cover-avatar" id="coverAvatar">
+          <span>🎓</span>
+        </div>
+        <span class="cover-avatar-badge" aria-hidden="true">🎓</span>
+        <span class="cover-avatar-sparkle" aria-hidden="true">✨</span>
+      </div>
+
+      <p id="coverDear" class="cover-dear">Xin chào,</p>
+      <h1 id="coverGuestName" class="cover-guest">Người bạn thân mến</h1>
+
+      <div class="cover-bubble">
+        <p id="coverBubbleTitle" class="cover-bubble-title">🌻 Tin vui nhỏ từ Thu Hiền nè!</p>
+        <p id="coverBubbleText" class="cover-bubble-text">
+          Sau hành trình thanh xuân tại UTH (2023 – 2026), cuối cùng <strong>Hiền cũng sắp chính thức tốt nghiệp rồi!</strong><br>
+          Hiền có gửi riêng cho bạn một tấm thiệp nho nhỏ bên trong, bấm mở ra xem nhé 💙
+        </p>
+      </div>
+
+      <button type="button" id="openInviteBtn" class="btn btn-primary cover-btn">
+        <span id="coverBtnText">Mở thư từ Hiền</span>
+        <span aria-hidden="true">💌</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Trang chủ thiệp mời Thu Hiền">
+        <span class="brand-monogram" id="brandAvatar">TH</span>
+        <span class="brand-text">
+          <strong>Thu Hiền</strong>
+          <small>Graduation · 2026</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a href="#about">Cử nhân</a>
+        <a href="#details">Buổi lễ</a>
+        <a href="#gallery">Album ảnh</a>
+        <a href="#wishes">Lời chúc</a>
+      </nav>
+
+      <a class="btn btn-sm btn-soft topbar-cta" href="#wishes">
+        Gửi lời chúc
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-pill reveal">
+          <span class="dot"></span>
+          <span>LỄ TỐT NGHIỆP CỬ NHÂN · UTH 2026</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Graduation <span class="italic-accent">Day</span>
+        </h1>
+        <p id="heroSubtitle" class="hero-subtitle reveal">
+          Một hành trình thanh xuân khép lại thật đẹp, mở ra chương mới đầy rực rỡ.<br>
+          Hiền thật sự hạnh phúc khi được chia sẻ khoảnh khắc này cùng bạn.
+        </p>
+
+        <!-- Personalized Guest Invitation Booklet (2-Panel Royal Gold Edition) -->
+        <div class="invite-booklet reveal" id="inviteCard">
+          <div class="booklet-grid">
+            <!-- MẶT TRÁI: Nền xanh đậm lấp lánh + Khung ảnh tròn viền vàng + Tên khách mời -->
+            <div class="booklet-left">
+              <div class="booklet-stardust" aria-hidden="true"></div>
+              <div class="booklet-gold-rail left" aria-hidden="true"></div>
+              <div class="booklet-gold-rail right" aria-hidden="true"></div>
+
+              <div class="booklet-left-inner">
+                <p class="bk-script">Thư Mời</p>
+                <div class="bk-thin-rule" aria-hidden="true"></div>
+                <p class="bk-sub">Tham Dự</p>
+                <h2 class="bk-main-title">LỄ TỐT NGHIỆP</h2>
+
+                <!-- Khung tròn ánh kim lồng ảnh Thu Hiền -->
+                <div class="gold-ring-wrap">
+                  <div class="gold-ring-halo" aria-hidden="true"></div>
+                  <span class="gold-flare flare-tl" aria-hidden="true"></span>
+                  <span class="gold-flare flare-br" aria-hidden="true"></span>
+                  <div class="gold-ring-frame" id="inviteCirclePhoto">
+                    <div class="circle-placeholder">
+                      <span class="circle-monogram">TH</span>
+                      <small>Trần Thị Thu Hiền</small>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="bk-invite-label">TRÂN TRỌNG KÍNH MỜI</p>
+                <div class="bk-guest-row">
+                  <span class="bk-diamond" aria-hidden="true">◆</span>
+                  <h3 id="guestName" class="bk-guest-name">Người bạn thân mến</h3>
+                  <span class="bk-diamond" aria-hidden="true">◆</span>
+                </div>
+                <div class="bk-thin-rule bottom" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- MẶT PHẢI: Khung kem viền vàng cắt góc trang trọng -->
+            <div class="booklet-right">
+              <div class="booklet-stardust" aria-hidden="true"></div>
+              <div class="booklet-plaque">
+                <div class="plaque-inner-border" aria-hidden="true"></div>
+
+                <div class="bk-logo-wrap" id="uthLogoSlot" title="Đại học Giao thông vận tải TP.HCM (UTH)">
+                  <span class="bk-uni-fallback">UTH · TP.HCM</span>
+                </div>
+                <p class="bk-uni-name">TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM</p>
+
+                <div class="bk-double-rule" aria-hidden="true"></div>
+
+                <h2 class="bk-plaque-title">LỄ TỐT NGHIỆP</h2>
+                <div class="bk-grad-spotlight">
+                  <span class="bk-spot-star" aria-hidden="true">✦</span>
+                  <strong class="bk-grad-name">Trần Thị Thu Hiền</strong>
+                  <span class="bk-spot-star" aria-hidden="true">✦</span>
+                </div>
+                <div class="bk-major-pill">Hệ thống thông tin quản lý</div>
+
+                <div class="bk-info-block">
+                  <div class="bk-section-divider">
+                    <span></span><strong>THỜI GIAN</strong><span></span>
+                  </div>
+                  <p class="bk-time-val">16:00 · Chủ Nhật, 27-12-2026</p>
+                </div>
+
+                <div class="bk-info-block">
+                  <div class="bk-section-divider">
+                    <span></span><strong>ĐỊA ĐIỂM</strong><span></span>
+                  </div>
+                  <p class="bk-place-val">
+                    <strong>Sân Trường – Cơ sở 1 (UTH)</strong><br>
+                    Số 2 Võ Oanh, P.25, Q. Bình Thạnh, TP. Hồ Chí Minh
+                  </p>
+                </div>
+
+                <div class="bk-double-rule" aria-hidden="true"></div>
+                <p class="bk-closing-sign">TRÂN TRỌNG KÍNH MỜI</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dải sóng vàng-trắng chân thiệp -->
+          <svg class="booklet-wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,18 Q360,64 760,52 T1200,40 L1200,70 L0,70 Z" fill="#FFFFFF"/>
+            <path d="M0,34 Q360,72 760,56 T1200,48 L1200,70 L0,70 Z" fill="url(#waveGold)"/>
+            <defs>
+              <linearGradient id="waveGold" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D4AE60"/>
+                <stop offset="0.35" stop-color="#F2DF9F"/>
+                <stop offset="0.7" stop-color="#D7B162"/>
+                <stop offset="1" stop-color="#F6E6A9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="hero-actions hero-actions-below reveal">
+          <a href="#details" class="btn btn-primary btn-luxe">
+            <span>Xem chi tiết buổi lễ</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+          <a href="#wishes" class="btn btn-outline btn-luxe-secondary">
+            <span>Gửi lời chúc ngay</span>
+            <span aria-hidden="true">✦</span>
+          </a>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="countdown-wrap reveal" aria-label="Đếm ngược đến buổi lễ tốt nghiệp">
+          <p class="countdown-label">Đếm ngược đến khoảnh khắc tung mũ</p>
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="cd-box">
+              <strong id="cdDays">--</strong>
+              <span>Ngày</span>
+            </div>
+            <div class="cd-box">
+              <strong id="cdHours">--</strong>
+              <span>Giờ</span>
+            </div>
+            <div class="cd-box">
+              <strong id="cdMinutes">--</strong>
+              <span>Phút</span>
+            </div>
+            <div class="cd-box">
+              <strong id="cdSeconds">--</strong>
+              <span>Giây</span>
+            </div>
+          </div>
+          <p id="countdownDone" class="countdown-done" hidden>🎉 Hôm nay là ngày lễ tốt nghiệp của Thu Hiền! Hẹn gặp bạn tại Sân Trường CS1 nhé!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01. GRADUATE PROFILE ==================== -->
+    <section id="about" class="section section-about">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="about-visual">
+            <div class="portrait-frame" id="portraitFrame">
+              <!-- Nếu có ảnh chân dung, đặt file tại images/avatar.jpg và thêm <img src="images/avatar.jpg" alt="Trần Thị Thu Hiền"> hoặc cấu hình tự động -->
+              <div class="portrait-art">
+                <span class="portrait-badge">CLASS OF 2026</span>
+                <div class="portrait-monogram">TH</div>
+                <p class="portrait-sub">Trần Thị Thu Hiền</p>
+                <small>11 · 05 · 2005</small>
+              </div>
+            </div>
+            <div class="floating-tag">
+              <span aria-hidden="true">🎓</span>
+              <span>Cử nhân HTTTQL · UTH</span>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="section-kicker">01 / NHÂN VẬT CHÍNH</span>
+            <h2 class="section-title">Trần Thị Thu Hiền</h2>
+            <p class="about-lead">
+              Cảm ơn gia đình, thầy cô và tất cả những người bạn đã đồng hành, động viên và tạo nên một quãng đời sinh viên thật dịu dàng và rực rỡ. Sự hiện diện của bạn trong ngày tốt nghiệp sẽ là món quà tuyệt vời nhất đối với Hiền!
+            </p>
+
+            <dl class="profile-grid">
+              <div class="profile-item">
+                <dt>Ngày sinh</dt>
+                <dd>11 / 05 / 2005</dd>
+              </div>
+              <div class="profile-item">
+                <dt>Chuyên ngành</dt>
+                <dd>Hệ thống thông tin quản lý</dd>
+              </div>
+              <div class="profile-item">
+                <dt>Thời gian học tập</dt>
+                <dd>15/09/2023 – 26/09/2026</dd>
+              </div>
+              <div class="profile-item">
+                <dt>Trường đại học</dt>
+                <dd>ĐH Giao thông vận tải TP.HCM (UTH)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Dấu ấn tại UTH -->
+        <div class="milestones-wrap reveal">
+          <div class="milestones-head">
+            <span class="section-kicker">NHỮNG DẤU ẤN ĐÁNG NHỚ · 15/09/2023 – 26/09/2026</span>
+            <h3>Hành trình thanh xuân tại UTH</h3>
+          </div>
+          <div id="milestonesGrid" class="milestones-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. CEREMONY DETAILS & MAPS ==================== -->
+    <section id="details" class="section section-details">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">02 / THÔNG TIN BUỔI LỄ</span>
+          <h2 class="section-title">Save the Date</h2>
+          <p class="section-desc">
+            Mọi thông tin về thời gian, địa điểm và đường đi đến Sân Trường Cơ sở 1 (UTH).
+          </p>
+        </div>
+
+        <div class="details-bento reveal">
+          <article class="info-card">
+            <div class="info-icon sky" aria-hidden="true">⏰</div>
+            <span class="info-label">THỜI GIAN</span>
+            <h3>16:00</h3>
+            <p>Chủ Nhật, ngày 27/12/2026</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon butter" aria-hidden="true">🏛️</div>
+            <span class="info-label">ĐỊA ĐIỂM</span>
+            <h3>Sân Trường – CS1</h3>
+            <p>Đại học Giao thông vận tải TP.HCM (UTH)</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon mist" aria-hidden="true">📞</div>
+            <span class="info-label">LIÊN HỆ</span>
+            <h3><a id="contactPhoneLink" class="phone-title-link" href="tel:0387835548">0387 835 548</a></h3>
+            <p>Thu Hiền</p>
+            <div class="contact-card-actions">
+              <a id="callPhoneBtn" class="btn btn-primary btn-sm" href="tel:0387835548">Gọi ngay</a>
+              <a id="zaloLinkBtn" class="btn btn-outline btn-sm" href="https://zalo.me/0387835548" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Map Card -->
+        <div class="map-card map-card-wide reveal">
+          <div class="map-frame-wrap">
+            <iframe
+              id="mapIframe"
+              title="Bản đồ Đại học Giao thông vận tải TP.HCM Cơ sở 1"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="map-card-body">
+            <div>
+              <h4>Sân Trường Cơ sở 1 — UTH</h4>
+              <p id="venueAddress">Số 2 Võ Oanh, Phường 25, Quận Bình Thạnh, TP. Hồ Chí Minh</p>
+              <p class="map-helper-note">Khi đến cổng Cơ sở 1 (đường Võ Oanh), bạn cứ gọi hoặc nhắn cho Hiền ra đón nhé!</p>
+            </div>
+            <div class="map-actions">
+              <a id="mapsLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+                <span>Mở Google Maps</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <button type="button" id="addCalendarBtn" class="btn btn-outline">
+                <span>Lưu vào Lịch</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. MULTI-STAGE PHOTO GALLERY ==================== -->
+    <section id="gallery" class="section section-gallery">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">03 / HÀNH TRÌNH THANH XUÂN</span>
+          <h2 class="section-title">Album kỷ niệm của Hiền</h2>
+          <p class="section-desc">
+            Chọn từng giai đoạn để xem lại hành trình từ những ngày đầu bước vào giảng đường UTH đến khoảnh khắc tốt nghiệp. Nhấn vào từng ảnh để phóng to toàn màn hình.
+          </p>
+        </div>
+
+        <!-- Stage Tabs -->
+        <div class="stage-tabs-wrap reveal">
+          <div id="stageTabs" class="stage-tabs" role="tablist" aria-label="Lọc ảnh theo giai đoạn"></div>
+        </div>
+
+        <div class="gallery-toolbar reveal">
+          <p id="stageSubtitle" class="stage-subtitle"></p>
+          <span id="photoCounter" class="photo-counter"></span>
+        </div>
+
+        <!-- Photo Grid -->
+        <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+
+        <!-- Load More Button (tự hiện khi danh sách nhiều ảnh) -->
+        <div id="galleryMoreWrap" class="gallery-more-wrap" hidden>
+          <button type="button" id="loadMorePhotosBtn" class="btn btn-outline">
+            Xem thêm ảnh
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. WISHES FORM ==================== -->
+    <section id="wishes" class="section section-wishes">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">04 / GỬI LỜI CHÚC</span>
+          <h2 class="section-title">Gửi lời chúc đến Thu Hiền</h2>
+          <p class="section-desc">
+            Mỗi lời chúc bạn gửi sẽ được lưu giữ cẩn thận như một kỷ vật quý giá trong ngày tốt nghiệp của Hiền.
+          </p>
+        </div>
+
+        <div class="wishes-layout wishes-single">
+          <!-- Form -->
+          <form id="wishForm" class="wish-form-card reveal" novalidate>
+            <div class="form-head">
+              <h3>Viết lời chúc của bạn</h3>
+              <span class="form-badge">Lưu trữ riêng cho Hiền ✦</span>
+            </div>
+
+            <div class="field-group">
+              <label for="sender">Tên của bạn <span class="req">*</span></label>
+              <input id="sender" name="sender" type="text" placeholder="Ví dụ: Minh Anh, Cô Lan, Gia đình..." required maxlength="80" autocomplete="name">
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="relation">Bạn là gì của Hiền?</label>
+                <select id="relation" name="relation">
+                  <option value="Bạn đại học">Bạn đại học</option>
+                  <option value="Bạn thân">Bạn thân</option>
+                  <option value="Gia đình">Gia đình</option>
+                  <option value="Thầy / Cô">Thầy / Cô</option>
+                  <option value="Anh / Chị / Em">Anh / Chị / Em</option>
+                  <option value="Đồng nghiệp">Đồng nghiệp</option>
+                  <option value="Người thương mến">Người thương mến</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label>Chọn biểu tượng</label>
+                <div class="sticker-picker" id="stickerPicker" role="radiogroup" aria-label="Chọn biểu tượng lời chúc">
+                  <button type="button" class="sticker-btn active" data-sticker="🎓" aria-pressed="true">🎓</button>
+                  <button type="button" class="sticker-btn" data-sticker="🌻" aria-pressed="false">🌻</button>
+                  <button type="button" class="sticker-btn" data-sticker="💙" aria-pressed="false">💙</button>
+                  <button type="button" class="sticker-btn" data-sticker="✨" aria-pressed="false">✨</button>
+                  <button type="button" class="sticker-btn" data-sticker="💐" aria-pressed="false">💐</button>
+                  <button type="button" class="sticker-btn" data-sticker="🎉" aria-pressed="false">🎉</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Xác nhận tham dự buổi lễ</label>
+              <div class="rsvp-options" role="radiogroup" aria-label="Xác nhận tham dự">
+                <label class="rsvp-pill">
+                  <input type="radio" name="attendance" value="Chắc chắn đến chung vui" checked>
+                  <span>Chắc chắn đến chung vui</span>
+                </label>
+                <label class="rsvp-pill">
+                  <input type="radio" name="attendance" value="Sẽ cố gắng sắp xếp">
+                  <span>Sẽ cố gắng sắp xếp</span>
+                </label>
+                <label class="rsvp-pill">
+                  <input type="radio" name="attendance" value="Gửi lời chúc từ xa">
+                  <span>Gửi lời chúc từ xa</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="wish">Lời chúc dành cho Hiền <span class="req">*</span></label>
+                <span id="charCount" class="char-count">0 / 1000</span>
+              </div>
+              <textarea id="wish" name="wish" placeholder="Gửi vài dòng yêu thương hoặc lời chúc mừng tốt nghiệp đến Thu Hiền nhé..." required maxlength="1000" rows="4"></textarea>
+            </div>
+
+            <button type="submit" id="submitWishBtn" class="btn btn-primary btn-full">
+              <span>Gửi lời chúc cho Thu Hiền</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING SECTION ==================== -->
+    <section class="closing">
+      <div class="container closing-inner reveal">
+        <div class="closing-star" aria-hidden="true">✦</div>
+        <h2>
+          Cảm ơn <span id="closingGuest" class="italic-accent">bạn</span><br>
+          <span id="closingLine2">đã là một phần thanh xuân của Hiền.</span>
+        </h2>
+        <p id="closingSign" class="closing-sign">With love, Thu Hiền</p>
+        <p class="closing-meta">TRẦN THỊ THU HIỀN · 11/05/2005 · HỆ THỐNG THÔNG TIN QUẢN LÝ · UTH 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>MY GRADUATION DAY · 27.12.2026</span>
+      <a href="tao-link-moi.html" class="footer-tool-link">Tạo link mời theo tên ↗</a>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Điều hướng nhanh trên điện thoại">
+    <a href="#top" class="mob-nav-item active" data-section="top">
+      <span aria-hidden="true">💌</span>
+      <span>Thiệp</span>
+    </a>
+    <a href="#details" class="mob-nav-item" data-section="details">
+      <span aria-hidden="true">📍</span>
+      <span>Buổi lễ</span>
+    </a>
+    <a href="#gallery" class="mob-nav-item" data-section="gallery">
+      <span aria-hidden="true">📸</span>
+      <span>Album</span>
+    </a>
+    <a href="#wishes" class="mob-nav-item" data-section="wishes">
+      <span aria-hidden="true">✨</span>
+      <span>Lời chúc</span>
+    </a>
+  </nav>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-shell">
+      <div class="lb-header">
+        <div class="lb-meta-top">
+          <span id="lbStageBadge" class="lb-badge"></span>
+          <span id="lbCounter" class="lb-counter"></span>
+        </div>
+        <button type="button" id="lbClose" class="lb-icon-btn" aria-label="Đóng trình xem ảnh">✕</button>
+      </div>
+
+      <div class="lb-stage" id="lbStage">
+        <button type="button" id="lbPrev" class="lb-nav lb-prev" aria-label="Ảnh trước">‹</button>
+        <div id="lbContent" class="lb-content"></div>
+        <button type="button" id="lbNext" class="lb-nav lb-next" aria-label="Ảnh tiếp theo">›</button>
+      </div>
+
+      <div class="lb-caption-bar">
+        <div class="lb-caption-text">
+          <h4 id="lbTitle"></h4>
+          <p id="lbCaption"></p>
+        </div>
+        <span id="lbDate" class="lb-date"></span>
+      </div>
+
+      <div id="lbThumbs" class="lb-thumbs" aria-label="Danh sách ảnh thu nhỏ"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

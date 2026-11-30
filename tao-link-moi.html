@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tạo Link Mời Cá Nhân | Lễ Tốt Nghiệp Thu Hiền</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding-bottom: 40px; }
+    .tool-wrap {
+      max-width: 820px;
+      margin: clamp(28px, 5vw, 56px) auto;
+      padding: 0 16px;
+    }
+    .tool-card {
+      padding: clamp(22px, 4vw, 38px);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+    }
+    .tool-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .tool-head h1 {
+      margin: 4px 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 42px);
+      color: var(--ink-900);
+      line-height: 1.1;
+    }
+    .tool-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-500);
+    }
+    .tool-input, .tool-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(184, 221, 248, 0.75);
+      background: #FFFFFF;
+      font-size: 14px;
+      color: var(--ink-900);
+      outline: none;
+    }
+    .tool-textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+    .tool-input:focus, .tool-textarea:focus {
+      border-color: var(--sky-500);
+      box-shadow: 0 0 0 4px rgba(139, 196, 240, 0.22);
+    }
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .result-list {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .result-item {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .result-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink-900);
+    }
+    .result-url {
+      font-size: 12.5px;
+      color: var(--sky-500);
+      word-break: break-all;
+      background: var(--sky-50);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .result-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hint-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--butter-50);
+      border: 1px solid var(--border-warm);
+      font-size: 13px;
+      color: var(--ink-700);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-butter"></span>
+  </div>
+
+  <main class="tool-wrap">
+    <div class="tool-card">
+      <div class="tool-head">
+        <div>
+          <span class="section-kicker">CÔNG CỤ CHO THU HIỀN</span>
+          <h1>Tạo link mời theo từng tên</h1>
+          <p>Nhập 1 tên hoặc nhiều tên (mỗi dòng 1 khách mời) để tạo ngay đường link thiệp cá nhân hóa.</p>
+        </div>
+        <a href="index.html" class="btn btn-outline btn-sm">← Quay lại thiệp</a>
+      </div>
+
+      <div class="field-group">
+        <label for="baseUrl">Đường dẫn website chính của Hiền (tự động nhận diện khi mở online)</label>
+        <input id="baseUrl" class="tool-input" type="url" placeholder="https://ten-cua-hien.github.io/graduation/">
+      </div>
+
+      <div class="field-group">
+        <label>Chọn phiên bản xưng hô</label>
+        <div class="rsvp-options" id="versionPicker" role="radiogroup" aria-label="Chọn phiên bản xưng hô">
+          <label class="rsvp-pill">
+            <input type="radio" name="inviteType" value="banbe" checked>
+            <span>💙 Bạn bè (Hiền – bạn)</span>
+          </label>
+          <label class="rsvp-pill">
+            <input type="radio" name="inviteType" value="anh">
+            <span>🎓 Anh (em – anh)</span>
+          </label>
+          <label class="rsvp-pill">
+            <input type="radio" name="inviteType" value="chi">
+            <span>💐 Chị (em – chị)</span>
+          </label>
+          <label class="rsvp-pill">
+            <input type="radio" name="inviteType" value="em">
+            <span>✨ Em (chị – em)</span>
+          </label>
+          <label class="rsvp-pill">
+            <input type="radio" name="inviteType" value="giadinh">
+            <span>💛 Gia đình (con – cả nhà)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="guestNames">Danh sách tên khách mời (mỗi dòng 1 người)</label>
+        <textarea id="guestNames" class="tool-textarea" placeholder="Ví dụ:&#10;Minh Anh&#10;Anh Tuấn&#10;Chị Linh&#10;Ba Mẹ"></textarea>
+      </div>
+
+      <div class="tool-actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">Tạo danh sách link mời ✦</button>
+        <button type="button" id="copyAllBtn" class="btn btn-soft" hidden>Sao chép toàn bộ link</button>
+      </div>
+
+      <div class="hint-box">
+        💡 Mẹo: Sau khi đưa website lên GitHub Pages / Netlify / Vercel, chỉ cần mở trang <code>tao-link-moi.html</code> từ chính link website online đó — ô đường dẫn sẽ tự điền đúng tên miền cho Hiền!
+      </div>
+
+      <div id="resultList" class="result-list"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const baseUrlInput = document.getElementById('baseUrl');
+    const guestNamesInput = document.getElementById('guestNames');
+    const generateBtn = document.getElementById('generateBtn');
+    const copyAllBtn = document.getElementById('copyAllBtn');
+    const resultList = document.getElementById('resultList');
+    const toast = document.getElementById('toast');
+
+    // Auto-fill current index.html URL
+    const currentUrl = new URL('index.html', window.location.href);
+    baseUrlInput.value = currentUrl.href;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label || 'Đã sao chép!');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(label || 'Đã sao chép!');
+      }
+    }
+
+    let generated = [];
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderResults() {
+      const base = baseUrlInput.value.trim() || currentUrl.href;
+      const names = guestNamesInput.value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (!names.length) {
+        resultList.innerHTML = '';
+        copyAllBtn.hidden = true;
+        showToast('Hãy nhập ít nhất 1 tên khách mời nhé!');
+        return;
+      }
+
+      const inviteType = (document.querySelector('input[name="inviteType"]:checked')?.value || 'banbe');
+      const typeLabels = {
+        banbe: 'Bạn bè',
+        anh: 'Anh',
+        chi: 'Chị',
+        em: 'Em',
+        giadinh: 'Gia đình'
+      };
+
+      generated = names.map((name) => {
+        const sep = base.includes('?') ? '&' : '?';
+        const url = `${base}${sep}to=${encodeURIComponent(name)}&type=${encodeURIComponent(inviteType)}`;
+        let message = '';
+        if (inviteType === 'anh') {
+          message = `Em Hiền chào ${name} ạ! Sắp tới là Lễ Tốt Nghiệp Cử Nhân của em (16:00 ngày 27/12/2026 tại Sân Trường CS1 - UTH). Em gửi anh tấm thiệp mời nhỏ nhé: ${url}`;
+        } else if (inviteType === 'chi') {
+          message = `Em Hiền chào ${name} ạ! Sắp tới là Lễ Tốt Nghiệp Cử Nhân của em (16:00 ngày 27/12/2026 tại Sân Trường CS1 - UTH). Em gửi chị tấm thiệp mời nhỏ nhé: ${url}`;
+        } else if (inviteType === 'em') {
+          message = `Chào ${name} ơi, sắp tới là Lễ Tốt Nghiệp Cử Nhân của chị Hiền (16:00 ngày 27/12/2026 tại Sân Trường CS1 - UTH). Chị gửi riêng cho em tấm thiệp nhỏ nè: ${url}`;
+        } else if (inviteType === 'giadinh') {
+          message = `Con kính gửi ${name}, sắp tới là Lễ Tốt Nghiệp Cử Nhân của con (16:00 ngày 27/12/2026 tại Sân Trường CS1 - UTH). Con gửi tấm thiệp nhỏ mời cả nhà xem ạ: ${url}`;
+        } else {
+          message = `Chào ${name} ơi, sắp tới là Lễ Tốt Nghiệp Cử Nhân của Hiền (16:00 ngày 27/12/2026 tại Sân Trường CS1 - UTH). Hiền gửi riêng cho ${name} tấm thiệp nhỏ nè: ${url}`;
+        }
+        return { name, url, message, typeLabel: typeLabels[inviteType] || 'Bạn bè' };
+      });
+
+      copyAllBtn.hidden = false;
+      resultList.innerHTML = generated.map((item, i) => `
+        <div class="result-item">
+          <div class="result-top">
+            <span class="result-name">${i + 1}. ${escapeHTML(item.name)} <small style="font-weight:500;color:#5B7696;">(${escapeHTML(item.typeLabel)})</small></span>
+            <div class="result-btns">
+              <a class="btn btn-outline btn-sm" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">Mở xem thử ↗</a>
+              <button type="button" class="btn btn-soft btn-sm" data-copy-url="${i}">Copy link</button>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-msg="${i}">Copy tin nhắn mời</button>
+            </div>
+          </div>
+          <div class="result-url">${escapeHTML(item.url)}</div>
+        </div>
+      `).join('');
+    }
+
+    generateBtn.addEventListener('click', renderResults);
+
+    resultList.addEventListener('click', (e) => {
+      const urlBtn = e.target.closest('[data-copy-url]');
+      const msgBtn = e.target.closest('[data-copy-msg]');
+      if (urlBtn) {
+        const item = generated[Number(urlBtn.dataset.copyUrl)];
+        if (item) copyText(item.url, `Đã copy link mời cho ${item.name}!`);
+      }
+      if (msgBtn) {
+        const item = generated[Number(msgBtn.dataset.copyMsg)];
+        if (item) copyText(item.message, `Đã copy tin nhắn mời cho ${item.name}!`);
+      }
+    });
+
+    copyAllBtn.addEventListener('click', () => {
+      const text = generated.map((g) => `${g.name}: ${g.url}`).join('\n');
+      copyText(text, `Đã copy toàn bộ ${generated.length} link mời!`);
+    });
+  </script>
+</body>
+</html>
