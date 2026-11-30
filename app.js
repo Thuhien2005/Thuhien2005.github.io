@@ -695,12 +695,12 @@
           await fetch(API, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(item)
           });
           allWishes = [...allWishes, item];
           renderWishes();
-          if (formStatus) formStatus.textContent = 'Cảm ơn bạn thật nhiều! Lời chúc đã được lưu vào sổ kỷ niệm của Hiền ✦';
+          if (formStatus) formStatus.textContent = 'Cảm ơn bạn thật nhiều! Lời chúc đã được gửi thành công đến Thu Hiền ✦';
           setTimeout(loadWishes, 1500);
         } else {
           const existing = getLocalWishes();
