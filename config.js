@@ -7,7 +7,7 @@
 window.GRAD_CONFIG = {
   // Dán Web App URL từ Google Apps Script (xem hướng dẫn trong README_VI.txt).
   // Nếu để trống, lời chúc sẽ lưu tạm trên trình duyệt của người xem.
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbxaklDhuUk9EQEW9U2B9BGt_zoaSLQXkz_oWZkGrBLvBzkTVIDXFNLydoAj368-2ObLuQ/exec",
 
   // Ảnh lồng vào thiệp mời, ảnh đại diện & logo trường UTH
   // Cách dùng: chép ảnh vào thư mục `images/` rồi điền tên file vào đây!
