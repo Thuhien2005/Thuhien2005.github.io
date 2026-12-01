@@ -307,16 +307,100 @@
   const photoCounterEl = document.getElementById('photoCounter');
   const galleryGridEl = document.getElementById('galleryGrid');
   const galleryMoreWrap = document.getElementById('galleryMoreWrap');
+  const albumCoversGrid = document.getElementById('albumCoversGrid');
+  const openAllAlbumBtn = document.getElementById('openAllAlbumBtn');
+  const openAllAlbumText = document.getElementById('openAllAlbumText');
+  const albumModal = document.getElementById('albumModal');
+  const albumModalBackdrop = document.getElementById('albumModalBackdrop');
+  const albumModalClose = document.getElementById('albumModalClose');
+  const albumModalTitle = document.getElementById('albumModalTitle');
   const loadMoreBtn = document.getElementById('loadMorePhotosBtn');
 
   let activeStage = 'all';
-  let visibleLimit = 12;
+  let visibleLimit = 24;
   let currentFiltered = [];
+
+  const COVER_PALETTES = ['sky', 'butter', 'blush', 'mint'];
 
   function getFilteredPhotos(stageId) {
     if (stageId === 'all') return PHOTOS;
     return PHOTOS.filter((p) => p.stage === stageId);
   }
+
+  function renderAlbumCovers() {
+    if (!albumCoversGrid) return;
+    const realStages = STAGES.filter((s) => s.id !== 'all');
+    if (openAllAlbumText) {
+      openAllAlbumText.textContent = `Xem toàn bộ ${PHOTOS.length} khoảnh khắc`;
+    }
+
+    albumCoversGrid.innerHTML = realStages.map((st, idx) => {
+      const items = getFilteredPhotos(st.id);
+      const firstReal = items.find((p) => p.src && p.src.trim());
+      const pal = COVER_PALETTES[idx % COVER_PALETTES.length];
+      const icon = STAGE_ICONS[st.id] || '✨';
+      const num = String(idx + 1).padStart(2, '0');
+
+      const coverMedia = firstReal
+        ? `<img src="${escapeHTML(firstReal.src)}" alt="${escapeHTML(st.label)}" loading="lazy">`
+        : `
+          <div class="cover-art pal-${pal}">
+            <span class="cover-art-num">${num}</span>
+            <span class="cover-art-icon" aria-hidden="true">${icon}</span>
+            <span class="cover-art-tag">${escapeHTML(st.label)}</span>
+          </div>
+        `;
+
+      return `
+        <button type="button" class="album-cover-card cover-theme-${pal}" data-open-stage="${escapeHTML(st.id)}">
+          <div class="album-cover-media">
+            ${coverMedia}
+            <span class="album-count-pill">📸 ${items.length} ảnh</span>
+          </div>
+          <div class="album-cover-body">
+            <div class="album-cover-top">
+              <span class="album-step-num">CHẶNG ${num}</span>
+              <span class="album-open-cta">Xem album ↗</span>
+            </div>
+            <h3>${escapeHTML(st.label)}</h3>
+            <p>${escapeHTML(st.subtitle || '')}</p>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function openAlbumModal(stageId) {
+    if (!albumModal) return;
+    activeStage = stageId || 'all';
+    visibleLimit = 24;
+    renderStageTabs();
+    renderGallery();
+    albumModal.hidden = false;
+    document.body.classList.add('lightbox-open');
+  }
+
+  function closeAlbumModal() {
+    if (!albumModal) return;
+    albumModal.hidden = true;
+    if (!lightbox || lightbox.hidden) {
+      document.body.classList.remove('lightbox-open');
+    }
+  }
+
+  if (albumCoversGrid) {
+    albumCoversGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-open-stage]');
+      if (!card) return;
+      openAlbumModal(card.dataset.openStage || 'all');
+    });
+  }
+
+  if (openAllAlbumBtn) {
+    openAllAlbumBtn.addEventListener('click', () => openAlbumModal('all'));
+  }
+  if (albumModalClose) albumModalClose.addEventListener('click', closeAlbumModal);
+  if (albumModalBackdrop) albumModalBackdrop.addEventListener('click', closeAlbumModal);
 
   function renderStageTabs() {
     if (!stageTabsEl) return;
@@ -340,14 +424,14 @@
   function renderGallery() {
     currentFiltered = getFilteredPhotos(activeStage);
     const stageObj = STAGES.find((s) => s.id === activeStage) || {};
+    if (albumModalTitle) albumModalTitle.textContent = stageObj.label || 'Album kỷ niệm';
     if (stageSubtitleEl) stageSubtitleEl.textContent = stageObj.subtitle || '';
-    if (photoCounterEl) photoCounterEl.textContent = `${currentFiltered.length} khoảnh khắc`;
+    if (photoCounterEl) photoCounterEl.textContent = `${currentFiltered.length} ảnh`;
 
     const slice = currentFiltered.slice(0, visibleLimit);
     if (!galleryGridEl) return;
 
     galleryGridEl.innerHTML = slice.map((photo, idx) => {
-      const aspectClass = `aspect-${photo.aspect || 'square'}`;
       const palClass = `pal-${photo.palette || 'sky'}`;
       const stageName = getStageLabel(photo.stage);
       const icon = STAGE_ICONS[photo.stage] || '✨';
@@ -370,7 +454,7 @@
 
       return `
         <button type="button" class="photo-item" data-index="${idx}" aria-label="Xem ảnh: ${escapeHTML(photo.title)}">
-          <div class="photo-media ${aspectClass}">
+          <div class="photo-media aspect-square">
             ${mediaInner}
             <span class="photo-zoom-hint" aria-hidden="true">⤢</span>
           </div>
@@ -477,7 +561,9 @@
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.hidden = true;
-    document.body.classList.remove('lightbox-open');
+    if (!albumModal || albumModal.hidden) {
+      document.body.classList.remove('lightbox-open');
+    }
   }
 
   function stepLightbox(delta) {
@@ -510,10 +596,15 @@
 
   // Keyboard navigation
   document.addEventListener('keydown', (e) => {
-    if (!lightbox || lightbox.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') stepLightbox(-1);
-    if (e.key === 'ArrowRight') stepLightbox(1);
+    if (lightbox && !lightbox.hidden) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      return;
+    }
+    if (albumModal && !albumModal.hidden && e.key === 'Escape') {
+      closeAlbumModal();
+    }
   });
 
   // Mobile Touch Swipe in Lightbox
@@ -536,6 +627,7 @@
     }, { passive: true });
   }
 
+  renderAlbumCovers();
   renderStageTabs();
   renderGallery();
 

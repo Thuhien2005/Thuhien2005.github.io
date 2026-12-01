@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201b">
+  <link rel="stylesheet" href="style.css?v=20261201c">
 </head>
 <body class="cover-locked">
   <!-- Ambient Pastel Background Blobs -->
@@ -375,34 +375,24 @@
       </div>
     </section>
 
-    <!-- ==================== 03. MULTI-STAGE PHOTO GALLERY ==================== -->
+    <!-- ==================== 03. ALBUM SHOWCASE BY STAGE ==================== -->
     <section id="gallery" class="section section-gallery">
       <div class="container">
         <div class="section-head center reveal">
           <span class="section-kicker">03 / HÀNH TRÌNH THANH XUÂN</span>
           <h2 class="section-title">Album kỷ niệm của Hiền</h2>
           <p class="section-desc">
-            Chọn từng giai đoạn để xem lại hành trình từ những ngày đầu bước vào giảng đường UTH đến khoảnh khắc tốt nghiệp. Nhấn vào từng ảnh để phóng to toàn màn hình.
+            Chọn từng chặng kỷ niệm bên dưới để mở xem toàn bộ album ảnh theo giai đoạn nhé!
           </p>
         </div>
 
-        <!-- Stage Tabs -->
-        <div class="stage-tabs-wrap reveal">
-          <div id="stageTabs" class="stage-tabs" role="tablist" aria-label="Lọc ảnh theo giai đoạn"></div>
-        </div>
+        <!-- 4 Thẻ Album Đại Diện -->
+        <div id="albumCoversGrid" class="album-covers-grid reveal"></div>
 
-        <div class="gallery-toolbar reveal">
-          <p id="stageSubtitle" class="stage-subtitle"></p>
-          <span id="photoCounter" class="photo-counter"></span>
-        </div>
-
-        <!-- Photo Grid -->
-        <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
-
-        <!-- Load More Button (tự hiện khi danh sách nhiều ảnh) -->
-        <div id="galleryMoreWrap" class="gallery-more-wrap" hidden>
-          <button type="button" id="loadMorePhotosBtn" class="btn btn-outline">
-            Xem thêm ảnh
+        <div class="album-all-wrap reveal">
+          <button type="button" id="openAllAlbumBtn" class="btn btn-primary btn-luxe">
+            <span id="openAllAlbumText">Xem toàn bộ album ảnh</span>
+            <span aria-hidden="true">↗</span>
           </button>
         </div>
       </div>
@@ -537,6 +527,35 @@
     </a>
   </nav>
 
+  <!-- ==================== FULL ALBUM MODAL ==================== -->
+  <div id="albumModal" class="album-modal" role="dialog" aria-modal="true" aria-labelledby="albumModalTitle" hidden>
+    <div class="album-modal-backdrop" id="albumModalBackdrop"></div>
+    <div class="album-modal-sheet">
+      <div class="album-modal-header">
+        <div>
+          <span class="section-kicker" style="margin-bottom:2px;">ALBUM KỶ NIỆM · THU HIỀN</span>
+          <h3 id="albumModalTitle">Toàn bộ album</h3>
+          <p id="stageSubtitle" class="stage-subtitle"></p>
+        </div>
+        <button type="button" id="albumModalClose" class="album-close-btn" aria-label="Đóng album">✕</button>
+      </div>
+
+      <div class="album-modal-tabs-wrap">
+        <div id="stageTabs" class="stage-tabs" role="tablist" aria-label="Chuyển giai đoạn album"></div>
+        <span id="photoCounter" class="photo-counter"></span>
+      </div>
+
+      <div class="album-modal-body">
+        <div id="galleryGrid" class="album-photo-grid" aria-live="polite"></div>
+        <div id="galleryMoreWrap" class="gallery-more-wrap" hidden>
+          <button type="button" id="loadMorePhotosBtn" class="btn btn-outline">
+            Xem thêm ảnh
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
     <div class="lb-backdrop" id="lbBackdrop"></div>
@@ -570,7 +589,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261201"></script>
-  <script src="app.js?v=20261201"></script>
+  <script src="config.js?v=20261201c"></script>
+  <script src="app.js?v=20261201c"></script>
 </body>
 </html>
