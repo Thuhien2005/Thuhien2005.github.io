@@ -47,6 +47,7 @@ window.GRAD_CONFIG = {
       closingDefaultGuest: "bạn",
       closingLine2: "đã là một phần thanh xuân của Hiền.",
       closingSign: "With love, Thu Hiền",
+      plaqueClosing: "Sự hiện diện của bạn là niềm hạnh phúc của Hiền",
       defaultRelation: "Bạn đại học"
     },
     anh: {
@@ -61,6 +62,7 @@ window.GRAD_CONFIG = {
       closingDefaultGuest: "anh",
       closingLine2: "đã luôn quan tâm và đồng hành cùng em.",
       closingSign: "Trân trọng, em Thu Hiền",
+      plaqueClosing: "Sự hiện diện của anh là niềm vinh hạnh của em",
       defaultRelation: "Anh / Chị / Em"
     },
     chi: {
@@ -75,6 +77,7 @@ window.GRAD_CONFIG = {
       closingDefaultGuest: "chị",
       closingLine2: "đã luôn yêu thương và đồng hành cùng em.",
       closingSign: "Thương gửi, em Thu Hiền",
+      plaqueClosing: "Sự hiện diện của chị là niềm hạnh phúc của em",
       defaultRelation: "Anh / Chị / Em"
     },
     em: {
@@ -89,6 +92,7 @@ window.GRAD_CONFIG = {
       closingDefaultGuest: "em",
       closingLine2: "đã là một phần thật đẹp trong thanh xuân của chị.",
       closingSign: "Thương gửi, chị Thu Hiền",
+      plaqueClosing: "Sự hiện diện của em là niềm vui lớn của chị",
       defaultRelation: "Anh / Chị / Em"
     },
     giadinh: {
@@ -103,6 +107,7 @@ window.GRAD_CONFIG = {
       closingDefaultGuest: "gia đình",
       closingLine2: "đã luôn yêu thương và là điểm tựa của con.",
       closingSign: "Yêu thương thật nhiều, Thu Hiền",
+      plaqueClosing: "Sự hiện diện của gia đình là món quà quý giá nhất",
       defaultRelation: "Gia đình"
     }
   },

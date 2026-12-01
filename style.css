@@ -589,17 +589,17 @@ a {
   color: var(--ink-500);
 }
 
-/* ==================== 2-PANEL ROYAL PASTEL BOOKLET INVITATION ==================== */
+/* ==================== 2-PANEL SOFT DUSTY-PASTEL BOOKLET INVITATION ==================== */
 .invite-booklet {
   position: relative;
   width: min(960px, 100%);
   border-radius: 28px;
   overflow: hidden;
-  background: linear-gradient(135deg, #2C6498 0%, #4385BF 48%, #285C8E 100%);
+  background: linear-gradient(135deg, #4E769C 0%, #6890B6 48%, #4A7297 100%);
   box-shadow:
-    0 32px 72px -22px rgba(34, 84, 132, 0.34),
-    0 14px 32px -12px rgba(232, 190, 84, 0.24),
-    0 0 0 1.5px rgba(246, 224, 152, 0.52);
+    0 30px 68px -22px rgba(48, 82, 118, 0.28),
+    0 12px 28px -12px rgba(212, 178, 102, 0.22),
+    0 0 0 1.5px rgba(242, 224, 168, 0.55);
 }
 
 .booklet-grid {
@@ -614,17 +614,17 @@ a {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(1.5px 1.5px at 14% 8%, rgba(255, 245, 200, 0.95), transparent),
-    radial-gradient(1.2px 1.2px at 28% 12%, rgba(255, 250, 220, 0.85), transparent),
-    radial-gradient(1.6px 1.6px at 46% 6%, rgba(254, 232, 150, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 14% 8%, rgba(255, 248, 214, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 28% 12%, rgba(255, 251, 230, 0.85), transparent),
+    radial-gradient(1.6px 1.6px at 46% 6%, rgba(252, 236, 172, 0.9), transparent),
     radial-gradient(1.3px 1.3px at 66% 10%, rgba(255, 250, 225, 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 84% 7%, rgba(254, 232, 150, 0.95), transparent),
-    radial-gradient(1.2px 1.2px at 92% 16%, rgba(214, 238, 255, 0.85), transparent),
-    radial-gradient(1.2px 1.2px at 10% 18%, rgba(214, 238, 255, 0.85), transparent),
-    radial-gradient(1.4px 1.4px at 54% 15%, rgba(255, 245, 200, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 84% 7%, rgba(252, 236, 172, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 92% 16%, rgba(226, 242, 255, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 10% 18%, rgba(226, 242, 255, 0.85), transparent),
+    radial-gradient(1.4px 1.4px at 54% 15%, rgba(255, 248, 214, 0.8), transparent),
     radial-gradient(1.2px 1.2px at 76% 14%, rgba(255, 250, 220, 0.85), transparent),
-    radial-gradient(1.4px 1.4px at 36% 19%, rgba(254, 232, 150, 0.75), transparent);
-  opacity: 0.95;
+    radial-gradient(1.4px 1.4px at 36% 19%, rgba(252, 236, 172, 0.75), transparent);
+  opacity: 0.9;
 }
 
 /* LEFT PANEL */
@@ -635,8 +635,8 @@ a {
   flex-direction: column;
   justify-content: center;
   background:
-    radial-gradient(circle at 50% 48%, rgba(140, 206, 248, 0.34) 0%, transparent 58%),
-    linear-gradient(170deg, rgba(38, 92, 143, 0.96) 0%, rgba(56, 118, 174, 0.94) 55%, rgba(34, 84, 132, 0.98) 100%);
+    radial-gradient(circle at 50% 48%, rgba(186, 222, 248, 0.34) 0%, transparent 58%),
+    linear-gradient(170deg, rgba(76, 114, 150, 0.96) 0%, rgba(98, 138, 175, 0.94) 55%, rgba(72, 108, 144, 0.98) 100%);
 }
 
 .booklet-gold-rail {
@@ -865,9 +865,12 @@ a {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: clamp(26px, 3.5vw, 38px) clamp(18px, 3vw, 32px);
-  background: linear-gradient(180deg, #FFFDF5 0%, #FFFBF0 100%);
-  color: #163B60;
+  padding: clamp(32px, 4vw, 44px) clamp(20px, 3.2vw, 34px) clamp(28px, 3.5vw, 38px);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(235, 245, 255, 0.55) 0%, transparent 56%),
+    radial-gradient(circle at 85% 88%, rgba(254, 243, 199, 0.48) 0%, transparent 45%),
+    linear-gradient(180deg, #FFFDF8 0%, #FDFBF3 100%);
+  color: #244566;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -879,18 +882,31 @@ a {
     calc(100% - 18px) 100%, 18px 100%,
     0% calc(100% - 18px), 0% 18px
   );
-  box-shadow: inset 0 0 0 2px #D7B46A, 0 18px 36px -14px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 2px #DEC181, 0 18px 36px -14px rgba(32, 62, 94, 0.28);
 }
 
 .plaque-inner-border {
   position: absolute;
-  inset: 7px;
-  border: 1.2px solid rgba(208, 170, 92, 0.72);
+  inset: 9px;
   pointer-events: none;
+  background: rgba(214, 180, 106, 0.68);
+  clip-path: polygon(
+    14px 0%, calc(100% - 14px) 0%,
+    100% 14px, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 14px 100%,
+    0% calc(100% - 14px), 0% 14px,
+    14px 0%,
+    14.5px 1.3px,
+    1.3px 14.5px, 1.3px calc(100% - 14.5px),
+    14.5px calc(100% - 1.3px), calc(100% - 14.5px) calc(100% - 1.3px),
+    calc(100% - 1.3px) calc(100% - 14.5px), calc(100% - 1.3px) 14.5px,
+    calc(100% - 14.5px) 1.3px, 14.5px 1.3px
+  );
 }
 
 .bk-logo-wrap {
-  margin-bottom: 8px;
+  margin-top: 2px;
+  margin-bottom: 10px;
 }
 
 .bk-uth-logo {
@@ -905,7 +921,7 @@ a {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
-  color: #163B60;
+  color: #244566;
 }
 
 .bk-uni-name {
@@ -913,15 +929,15 @@ a {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
-  color: #1D456B;
+  color: #365C82;
 }
 
 .bk-double-rule {
   width: min(220px, 78%);
   height: 5px;
   margin: 4px auto 14px;
-  border-top: 1.2px solid rgba(208, 170, 92, 0.85);
-  border-bottom: 1.2px solid rgba(208, 170, 92, 0.45);
+  border-top: 1.2px solid rgba(212, 178, 106, 0.85);
+  border-bottom: 1.2px solid rgba(212, 178, 106, 0.42);
 }
 
 .bk-plaque-title {
@@ -930,7 +946,7 @@ a {
   font-size: clamp(26px, 3.6vw, 36px);
   font-weight: 700;
   letter-spacing: 2px;
-  color: #1F4E7A;
+  color: #274D73;
   line-height: 1.1;
 }
 
@@ -946,7 +962,7 @@ a {
 
 .bk-spot-star {
   font-size: 12px;
-  color: #D4A53B;
+  color: #D4AB52;
   flex-shrink: 0;
 }
 
@@ -956,23 +972,23 @@ a {
   font-weight: 700;
   font-style: italic;
   line-height: 1.12;
-  background: linear-gradient(135deg, #0E355B 0%, #2665A0 48%, #B58220 100%);
+  background: linear-gradient(135deg, #1E446B 0%, #366B9E 52%, #244B73 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 3px 10px rgba(212, 165, 59, 0.28));
+  filter: drop-shadow(0 2px 8px rgba(212, 178, 106, 0.22));
 }
 
 .bk-major-pill {
   display: inline-block;
   padding: 6px 18px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #275E91 0%, #3F82BC 100%);
-  color: #FFFDF2;
+  background: linear-gradient(135deg, #527CA4 0%, #6D97BE 100%);
+  color: #FFFDF6;
   font-size: 12.5px;
   font-weight: 600;
   margin-bottom: 18px;
-  box-shadow: 0 6px 16px -8px rgba(39, 94, 145, 0.45);
+  box-shadow: 0 6px 14px -8px rgba(68, 108, 148, 0.42);
 }
 
 .bk-info-block {
@@ -992,41 +1008,64 @@ a {
   flex: 1;
   max-width: 72px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #CFA652, transparent);
+  background: linear-gradient(90deg, transparent, #D4AE60, transparent);
 }
 
 .bk-section-divider strong {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 1.8px;
-  color: #12375C;
+  color: #365C82;
 }
 
 .bk-time-val {
   margin: 0;
   font-size: clamp(15px, 2vw, 17.5px);
   font-weight: 700;
-  color: #0F3457;
+  color: #204468;
 }
 
 .bk-place-val {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: #274B6E;
+  color: #3A5E80;
 }
 
 .bk-place-val strong {
-  color: #0F3457;
+  color: #204468;
+}
+
+.bk-contact-mini {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  color: #547698;
+}
+
+.bk-contact-mini a {
+  color: #2D5F8F;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bk-contact-mini a:hover {
+  text-decoration: underline;
 }
 
 .bk-closing-sign {
-  margin: 6px 0 0;
+  margin: 4px 0 2px;
   font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #12375C;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 600;
+  color: #2C5278;
+}
+
+.bk-mini-sign {
+  font-family: var(--font-script);
+  font-size: 24px;
+  color: #5884AE;
+  line-height: 1.1;
 }
 
 .booklet-wave {

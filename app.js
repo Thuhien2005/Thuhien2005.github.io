@@ -66,6 +66,7 @@
   const closingGuestEl = document.getElementById('closingGuest');
   const closingLine2El = document.getElementById('closingLine2');
   const closingSignEl = document.getElementById('closingSign');
+  const plaqueClosingEl = document.getElementById('plaqueClosing');
   const senderInput = document.getElementById('sender');
   const relationSelect = document.getElementById('relation');
 
@@ -77,6 +78,7 @@
   if (heroSubtitle && activeVersion.heroSubtitleHtml) heroSubtitle.innerHTML = activeVersion.heroSubtitleHtml;
   if (closingLine2El && activeVersion.closingLine2) closingLine2El.textContent = activeVersion.closingLine2;
   if (closingSignEl && activeVersion.closingSign) closingSignEl.textContent = activeVersion.closingSign;
+  if (plaqueClosingEl && activeVersion.plaqueClosing) plaqueClosingEl.textContent = activeVersion.plaqueClosing;
   if (relationSelect && activeVersion.defaultRelation) relationSelect.value = activeVersion.defaultRelation;
 
   if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
