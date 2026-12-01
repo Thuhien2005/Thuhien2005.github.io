@@ -1392,13 +1392,23 @@ a {
 .profile-item {
   padding: 14px 16px;
   border-radius: var(--radius-sm);
-  background: var(--sky-50);
-  border: 1px solid rgba(184, 221, 248, 0.55);
+  background: #EFF7FF;
+  border: 1px solid rgba(168, 212, 245, 0.65);
 }
 
 .profile-item:nth-child(2) {
-  background: var(--butter-50);
-  border-color: var(--border-warm);
+  background: #FFFBEB;
+  border-color: rgba(246, 211, 101, 0.58);
+}
+
+.profile-item:nth-child(3) {
+  background: #FFF2F6;
+  border-color: rgba(244, 194, 210, 0.65);
+}
+
+.profile-item:nth-child(4) {
+  background: #EEFBF5;
+  border-color: rgba(164, 224, 198, 0.65);
 }
 
 .profile-item-full {
