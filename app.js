@@ -79,7 +79,9 @@
   if (closingLine2El && activeVersion.closingLine2) closingLine2El.textContent = activeVersion.closingLine2;
   if (closingSignEl && activeVersion.closingSign) closingSignEl.textContent = activeVersion.closingSign;
   if (plaqueClosingEl && activeVersion.plaqueClosing) plaqueClosingEl.textContent = activeVersion.plaqueClosing;
-  if (relationSelect && activeVersion.defaultRelation) relationSelect.value = activeVersion.defaultRelation;
+  if (relationSelect && activeVersion.defaultRelation) {
+    relationSelect.placeholder = `Ví dụ: ${activeVersion.defaultRelation}...`;
+  }
 
   if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
   if (heroGuestEl) heroGuestEl.textContent = guestDisplay;
@@ -432,6 +434,8 @@
     if (!galleryGridEl) return;
 
     galleryGridEl.innerHTML = slice.map((photo, idx) => {
+      const aspectCycle = ['portrait', 'tall', 'square', 'portrait', 'tall', 'landscape'];
+      const aspectKey = photo.aspect || aspectCycle[idx % aspectCycle.length];
       const palClass = `pal-${photo.palette || 'sky'}`;
       const stageName = getStageLabel(photo.stage);
       const icon = STAGE_ICONS[photo.stage] || '✨';
@@ -454,7 +458,7 @@
 
       return `
         <button type="button" class="photo-item" data-index="${idx}" aria-label="Xem ảnh: ${escapeHTML(photo.title)}">
-          <div class="photo-media aspect-square">
+          <div class="photo-media aspect-${escapeHTML(aspectKey)}">
             ${mediaInner}
             <span class="photo-zoom-hint" aria-hidden="true">⤢</span>
           </div>
@@ -839,17 +843,19 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Highlight active mobile bottom nav item on scroll
+  // Highlight active desktop & mobile nav items on scroll
   const mobNavItems = document.querySelectorAll('.mob-nav-item');
-  const sectionIds = ['top', 'details', 'gallery', 'wishes'];
+  const desktopNavItems = document.querySelectorAll('.desktop-nav a');
+  const sectionIds = ['top', 'about', 'details', 'gallery', 'wishes'];
   const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
-  if (mobNavItems.length && sectionEls.length && 'IntersectionObserver' in window) {
+  if ((mobNavItems.length || desktopNavItems.length) && sectionEls.length && 'IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
           const id = entry.target.id;
           mobNavItems.forEach((a) => a.classList.toggle('active', a.dataset.section === id));
+          desktopNavItems.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
         }
       }
     }, { rootMargin: '-35% 0px -55% 0px' });

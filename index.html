@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201c">
+  <link rel="stylesheet" href="style.css?v=20261203">
 </head>
 <body class="cover-locked">
   <!-- Ambient Pastel Background Blobs -->
@@ -74,10 +74,10 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <a href="#about">Cử nhân</a>
+        <a href="#top">Thiệp mời</a>
         <a href="#details">Buổi lễ</a>
-        <a href="#gallery">Album ảnh</a>
         <a href="#wishes">Lời chúc</a>
+        <a href="#gallery">Album ảnh</a>
       </nav>
 
       <div class="topbar-actions">
@@ -174,7 +174,7 @@
                   <div class="bk-section-divider">
                     <span></span><strong>THỜI GIAN</strong><span></span>
                   </div>
-                  <p class="bk-time-val">16:00 · Chủ Nhật, 27-12-2026</p>
+                  <p class="bk-time-val">16:00 · Chủ Nhật, 27/12/2026</p>
                 </div>
 
                 <div class="bk-info-block">
@@ -318,28 +318,56 @@
         </div>
 
         <div class="details-bento reveal">
-          <article class="info-card">
-            <div class="info-icon sky" aria-hidden="true">⏰</div>
-            <span class="info-label">THỜI GIAN</span>
-            <h3>16:00</h3>
-            <p>Chủ Nhật, ngày 27/12/2026</p>
+          <article class="info-card info-card-sky">
+            <div class="info-card-top">
+              <div class="info-icon sky" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15.5 14"/>
+                </svg>
+              </div>
+              <span class="info-label">THỜI GIAN</span>
+              <h3 class="lining-nums">16:00</h3>
+              <p>Chủ Nhật, ngày 27/12/2026</p>
+            </div>
+            <div class="info-card-foot">
+              <span class="info-pill">Đón khách từ 15:45</span>
+            </div>
           </article>
 
-          <article class="info-card">
-            <div class="info-icon butter" aria-hidden="true">🏛️</div>
-            <span class="info-label">ĐỊA ĐIỂM</span>
-            <h3>Sân Trường – CS1</h3>
-            <p>Đại học Giao thông vận tải TP.HCM (UTH)</p>
+          <article class="info-card info-card-butter">
+            <div class="info-card-top">
+              <div class="info-icon butter" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <span class="info-label">ĐỊA ĐIỂM</span>
+              <h3>Sân Trường – CS1</h3>
+              <p>Đại học Giao thông vận tải TP.HCM (UTH)</p>
+            </div>
+            <div class="info-card-foot">
+              <span class="info-pill">Số 2 Võ Oanh · Bình Thạnh</span>
+            </div>
           </article>
 
-          <article class="info-card">
-            <div class="info-icon mist" aria-hidden="true">📞</div>
-            <span class="info-label">LIÊN HỆ</span>
-            <h3><a id="contactPhoneLink" class="phone-title-link" href="tel:0387835548">0387 835 548</a></h3>
-            <p>Thu Hiền</p>
-            <div class="contact-card-actions">
-              <a id="callPhoneBtn" class="btn btn-primary btn-sm" href="tel:0387835548">Gọi ngay</a>
-              <a id="zaloLinkBtn" class="btn btn-outline btn-sm" href="https://zalo.me/0387835548" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+          <article class="info-card info-card-mist">
+            <div class="info-card-top">
+              <div class="info-icon mist" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+                </svg>
+              </div>
+              <span class="info-label">LIÊN HỆ</span>
+              <h3 class="lining-nums"><a id="contactPhoneLink" class="phone-title-link" href="tel:0387835548">0387 835 548</a></h3>
+              <p>Trần Thị Thu Hiền</p>
+            </div>
+            <div class="info-card-foot">
+              <div class="contact-card-actions">
+                <a id="callPhoneBtn" class="btn btn-primary btn-sm" href="tel:0387835548">Gọi ngay</a>
+                <a id="zaloLinkBtn" class="btn btn-outline btn-sm" href="https://zalo.me/0387835548" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+              </div>
             </div>
           </article>
         </div>
@@ -375,34 +403,11 @@
       </div>
     </section>
 
-    <!-- ==================== 03. ALBUM SHOWCASE BY STAGE ==================== -->
-    <section id="gallery" class="section section-gallery">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="section-kicker">03 / HÀNH TRÌNH THANH XUÂN</span>
-          <h2 class="section-title">Album kỷ niệm của Hiền</h2>
-          <p class="section-desc">
-            Chọn từng chặng kỷ niệm bên dưới để mở xem toàn bộ album ảnh theo giai đoạn nhé!
-          </p>
-        </div>
-
-        <!-- 4 Thẻ Album Đại Diện -->
-        <div id="albumCoversGrid" class="album-covers-grid reveal"></div>
-
-        <div class="album-all-wrap reveal">
-          <button type="button" id="openAllAlbumBtn" class="btn btn-primary btn-luxe">
-            <span id="openAllAlbumText">Xem toàn bộ album ảnh</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 04. WISHES FORM ==================== -->
+    <!-- ==================== 03. WISHES FORM ==================== -->
     <section id="wishes" class="section section-wishes">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="section-kicker">04 / GỬI LỜI CHÚC</span>
+          <span class="section-kicker">03 / GỬI LỜI CHÚC</span>
           <h2 class="section-title">Gửi lời chúc đến Thu Hiền</h2>
           <p class="section-desc">
             Mỗi lời chúc bạn gửi sẽ được lưu giữ cẩn thận như một kỷ vật quý giá trong ngày tốt nghiệp của Hiền.
@@ -425,15 +430,23 @@
             <div class="field-row">
               <div class="field-group">
                 <label for="relation">Bạn là gì của Hiền?</label>
-                <select id="relation" name="relation">
-                  <option value="Bạn đại học">Bạn đại học</option>
-                  <option value="Bạn thân">Bạn thân</option>
-                  <option value="Gia đình">Gia đình</option>
-                  <option value="Thầy / Cô">Thầy / Cô</option>
-                  <option value="Anh / Chị / Em">Anh / Chị / Em</option>
-                  <option value="Đồng nghiệp">Đồng nghiệp</option>
-                  <option value="Người thương mến">Người thương mến</option>
-                </select>
+                <input
+                  id="relation"
+                  name="relation"
+                  type="text"
+                  list="relationSuggestions"
+                  placeholder="Ví dụ: Bạn đại học, Bạn cấp 3, Gia đình..."
+                  maxlength="50"
+                  autocomplete="off">
+                <datalist id="relationSuggestions">
+                  <option value="Bạn đại học"></option>
+                  <option value="Bạn thân"></option>
+                  <option value="Bạn cấp 3"></option>
+                  <option value="Gia đình"></option>
+                  <option value="Anh / Chị / Em"></option>
+                  <option value="Thầy / Cô"></option>
+                  <option value="Đồng nghiệp"></option>
+                </datalist>
               </div>
 
               <div class="field-group">
@@ -486,6 +499,29 @@
       </div>
     </section>
 
+    <!-- ==================== 04. ALBUM SHOWCASE BY STAGE ==================== -->
+    <section id="gallery" class="section section-gallery">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">04 / HÀNH TRÌNH THANH XUÂN</span>
+          <h2 class="section-title">Album kỷ niệm của Hiền</h2>
+          <p class="section-desc">
+            Chọn từng chặng kỷ niệm bên dưới để mở xem toàn bộ album ảnh theo giai đoạn nhé!
+          </p>
+        </div>
+
+        <!-- 4 Thẻ Album Đại Diện -->
+        <div id="albumCoversGrid" class="album-covers-grid reveal"></div>
+
+        <div class="album-all-wrap reveal">
+          <button type="button" id="openAllAlbumBtn" class="btn btn-primary btn-luxe">
+            <span id="openAllAlbumText">Xem toàn bộ album ảnh</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== CLOSING SECTION ==================== -->
     <section class="closing">
       <div class="container closing-inner reveal">
@@ -517,13 +553,13 @@
       <span aria-hidden="true">📍</span>
       <span>Buổi lễ</span>
     </a>
-    <a href="#gallery" class="mob-nav-item" data-section="gallery">
-      <span aria-hidden="true">📸</span>
-      <span>Album</span>
-    </a>
     <a href="#wishes" class="mob-nav-item" data-section="wishes">
       <span aria-hidden="true">✨</span>
       <span>Lời chúc</span>
+    </a>
+    <a href="#gallery" class="mob-nav-item" data-section="gallery">
+      <span aria-hidden="true">📸</span>
+      <span>Album</span>
     </a>
   </nav>
 
@@ -589,7 +625,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261201c"></script>
-  <script src="app.js?v=20261201c"></script>
+  <script src="config.js?v=20261203"></script>
+  <script src="app.js?v=20261203"></script>
 </body>
 </html>
