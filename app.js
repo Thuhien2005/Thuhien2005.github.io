@@ -1,4 +1,11 @@
 (() => {
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+
   const CFG = window.GRAD_CONFIG || {};
   const MEDIA = CFG.MEDIA || {};
   const EVENT = CFG.EVENT || {};
@@ -23,6 +30,10 @@
       '"': '&quot;',
       "'": '&#39;'
     }[c]));
+  }
+
+  function safeImgSrc(src) {
+    return escapeHTML(encodeURI(String(src || '').trim()));
   }
 
   function showToast(msg) {
@@ -135,6 +146,56 @@
     `).join('');
   }
 
+  /* -------------------- 1C. DIAMOND SPONSOR (FAMILY) -------------------- */
+  const SPONSOR = CFG.SPONSOR || {};
+  const sponsorPhotoFrame = document.getElementById('sponsorPhotoFrame');
+  const sponsorBadge = document.getElementById('sponsorBadge');
+  const sponsorKicker = document.getElementById('sponsorKicker');
+  const sponsorTitle = document.getElementById('sponsorTitle');
+  const sponsorMessage = document.getElementById('sponsorMessage');
+  const sponsorTags = document.getElementById('sponsorTags');
+
+  if (sponsorBadge && SPONSOR.badge) sponsorBadge.textContent = SPONSOR.badge;
+  if (sponsorKicker && SPONSOR.kicker) sponsorKicker.textContent = SPONSOR.kicker;
+  if (sponsorTitle && SPONSOR.title) sponsorTitle.textContent = SPONSOR.title;
+  if (sponsorMessage && SPONSOR.message) sponsorMessage.textContent = SPONSOR.message;
+
+  if (sponsorPhotoFrame && SPONSOR.photo && SPONSOR.photo.trim()) {
+    sponsorPhotoFrame.innerHTML = `<img src="${safeImgSrc(SPONSOR.photo)}" alt="${escapeHTML(SPONSOR.title || 'Nhà tài trợ kim cương')}" loading="lazy">`;
+  }
+
+  if (sponsorTags && Array.isArray(SPONSOR.tags)) {
+    sponsorTags.innerHTML = SPONSOR.tags
+      .map((t) => `<span class="sponsor-tag">${escapeHTML(t)}</span>`)
+      .join('');
+  }
+
+  const sponsorMembersGrid = document.getElementById('sponsorMembersGrid');
+  if (sponsorMembersGrid && Array.isArray(SPONSOR.members) && SPONSOR.members.length) {
+    sponsorMembersGrid.innerHTML = SPONSOR.members.map((mem) => {
+      const pal = escapeHTML(mem.palette || 'sky');
+      const styleAttr = mem.imgStyle ? ` style="${escapeHTML(mem.imgStyle)}"` : '';
+      const mediaHtml = (mem.src && mem.src.trim())
+        ? `<img src="${safeImgSrc(mem.src)}" alt="${escapeHTML(mem.name)}" loading="lazy"${styleAttr}>`
+        : `
+          <div class="member-art pal-${pal}">
+            <span class="member-art-icon" aria-hidden="true">${escapeHTML(mem.icon || '💛')}</span>
+            <small>Thêm ảnh trong config.js</small>
+          </div>
+        `;
+
+      return `
+        <article class="sponsor-member-card member-theme-${pal}">
+          <div class="member-photo">${mediaHtml}</div>
+          <div class="member-info">
+            <h4>${escapeHTML(mem.name || '')}</h4>
+            <span>${escapeHTML(mem.role || '')}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
   /* -------------------- 2. COVER OVERLAY & CONFETTI -------------------- */
   const coverOverlay = document.getElementById('coverOverlay');
   const openInviteBtn = document.getElementById('openInviteBtn');
@@ -194,6 +255,7 @@
 
   function openInvitation() {
     if (!coverOverlay) return;
+    window.scrollTo(0, 0);
     coverOverlay.classList.add('is-hidden');
     document.body.classList.remove('cover-locked');
     launchConfetti(42);
@@ -344,7 +406,7 @@
       const num = String(idx + 1).padStart(2, '0');
 
       const coverMedia = firstReal
-        ? `<img src="${escapeHTML(firstReal.src)}" alt="${escapeHTML(st.label)}" loading="lazy">`
+        ? `<img src="${safeImgSrc(firstReal.src)}" alt="${escapeHTML(st.label)}" loading="lazy">`
         : `
           <div class="cover-art pal-${pal}">
             <span class="cover-art-num">${num}</span>
@@ -442,7 +504,7 @@
       const num = String(idx + 1).padStart(2, '0');
 
       const mediaInner = photo.src
-        ? `<img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.title)}" loading="lazy">`
+        ? `<img src="${safeImgSrc(photo.src)}" alt="${escapeHTML(photo.title)}" loading="lazy">`
         : `
           <div class="photo-art ${palClass}">
             <div class="art-top">
@@ -527,7 +589,7 @@
 
     if (lbContent) {
       if (photo.src) {
-        lbContent.innerHTML = `<img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.title)}">`;
+        lbContent.innerHTML = `<img src="${safeImgSrc(photo.src)}" alt="${escapeHTML(photo.title)}">`;
       } else {
         lbContent.innerHTML = `
           <div class="lb-art-preview photo-art pal-${escapeHTML(photo.palette || 'sky')}">
@@ -542,7 +604,7 @@
     if (lbThumbs) {
       lbThumbs.innerHTML = currentFiltered.map((item, i) => {
         const inner = item.src
-          ? `<img src="${escapeHTML(item.src)}" alt="">`
+          ? `<img src="${safeImgSrc(item.src)}" alt="">`
           : `<span>${STAGE_ICONS[item.stage] || '✨'}</span>`;
         return `<button type="button" class="lb-thumb${i === lbIndex ? ' active' : ''}" data-lb-idx="${i}" aria-label="Ảnh ${i + 1}">${inner}</button>`;
       }).join('');

@@ -20,6 +20,53 @@ window.GRAD_CONFIG = {
     avatarPhoto: "images/anh TH.jpg"
   },
 
+  // Nhà tài trợ kim cương (Gia đình của Hiền)
+  SPONSOR: {
+    badge: "💎 NHÀ TÀI TRỢ KIM CƯƠNG",
+    kicker: "DIAMOND SPONSOR · ĐỘC QUYỀN 2023 – 2026",
+    title: "Gia Đình Thân Yêu",
+    photo: "images/Gia đình.jpg",
+    message: "Cảm ơn Ba, Mẹ, Chị Hai và 2 em gái — những nhà tài trợ kim cương chưa bao giờ cạn vốn yêu thương, đã luôn đồng hành, tiếp sức và là điểm tựa vững chắc nhất để Hiền chạm tay vào tấm bằng Cử nhân tại UTH! 💛",
+    tags: [
+      "💎 Tài trợ 100% yêu thương",
+      "🌻 Tiếp sức mọi chặng đường",
+      "♾️ Hợp đồng trọn đời"
+    ],
+    // Ảnh riêng các thành viên
+    members: [
+      {
+        name: "Ba & Mẹ",
+        role: "Nhà tài trợ chính",
+        icon: "💛",
+        palette: "butter",
+        src: "images/ba me.jpg"
+      },
+      {
+        name: "Chị Hai",
+        role: "Cố vấn & Đồng hành",
+        icon: "🌸",
+        palette: "blush",
+        src: "images/Chị hai.jpg",
+        imgStyle: "object-position: 45% 86%; transform: scale(2.15); transform-origin: 45% 76%;"
+      },
+      {
+        name: "Em Quyên",
+        role: "Nguồn năng lượng vui vẻ",
+        icon: "💙",
+        palette: "sky",
+        src: "images/Em Quyên.jpg"
+      },
+      {
+        name: "Em Duyên",
+        role: "Cổ động viên nhí",
+        icon: "🌿",
+        palette: "mint",
+        src: "images/em duyen.jpg",
+        imgStyle: "object-position: 42% 80%; transform: scale(1.48); transform-origin: 42% 65%;"
+      }
+    ]
+  },
+
   // Thông tin Cử nhân
   GRADUATE: {
     fullName: "Trần Thị Thu Hiền",
@@ -176,158 +223,78 @@ window.GRAD_CONFIG = {
     {
       id: "pre-1",
       stage: "pre",
-      src: "",
-      title: "Nắng nhẹ sân trường",
-      caption: "Buổi chụp Pre-Graduation đầu tiên dưới nắng chiều xanh trong.",
-      date: "Tháng 11, 2026",
+      src: "images/pre-1.jpg",
+      title: "Khoảnh khắc Pre-Graduation",
+      caption: "Gói ghém thanh xuân rực rỡ trước thềm lễ tốt nghiệp tại UTH.",
+      date: "2026",
       aspect: "portrait",
       palette: "sky"
-    },
-    {
-      id: "pre-2",
-      stage: "pre",
-      src: "",
-      title: "Áo dài & hoa hướng dương",
-      caption: "Gói ghém chút nắng vàng của tuổi 21 trước ngày tốt nghiệp.",
-      date: "Tháng 11, 2026",
-      aspect: "square",
-      palette: "butter"
-    },
-    {
-      id: "pre-3",
-      stage: "pre",
-      src: "",
-      title: "Hành lang quen thuộc",
-      caption: "Nơi lưu giữ biết bao bước chân vội vã mỗi sáng lên lớp.",
-      date: "Tháng 11, 2026",
-      aspect: "landscape",
-      palette: "mist"
-    },
-    {
-      id: "pre-4",
-      stage: "pre",
-      src: "",
-      title: "Nụ cười tuổi 21",
-      caption: "Cảm ơn bản thân vì đã luôn cố gắng và không bỏ cuộc.",
-      date: "Tháng 12, 2026",
-      aspect: "portrait",
-      palette: "cream"
     },
 
     // --- GIAI ĐOẠN 2: NGÀY ĐI HỌC ---
     {
       id: "campus-1",
       stage: "campus",
-      src: "",
-      title: "Những ngày đầu ở UTH",
-      caption: "Tân sinh viên ngành Hệ thống thông tin quản lý đầy bỡ ngỡ.",
-      date: "Năm nhất · 2023",
-      aspect: "landscape",
-      palette: "sky"
-    },
-    {
-      id: "campus-2",
-      stage: "campus",
-      src: "",
-      title: "Góc giảng đường CS1",
-      caption: "Những tiết học chuyên ngành, slide bài giảng và ly trà sữa giờ giải lao.",
-      date: "Năm hai · 2024",
-      aspect: "square",
-      palette: "butter"
-    },
-    {
-      id: "campus-3",
-      stage: "campus",
-      src: "",
-      title: "Chạy deadline cùng nhau",
-      caption: "Thức khuya vẽ sơ đồ hệ thống, phân tích dữ liệu và sửa báo cáo.",
-      date: "Năm ba · 2025",
+      src: "images/ngay-di-hoc.jpg",
+      title: "Những ngày trên giảng đường UTH",
+      caption: "Hành trình học tập 15/09/2023 – 26/09/2026 ngành Hệ thống thông tin quản lý.",
+      date: "2023 – 2026",
       aspect: "portrait",
-      palette: "mist"
-    },
-    {
-      id: "campus-4",
-      stage: "campus",
-      src: "",
-      title: "Chiều tan học Bình Thạnh",
-      caption: "Bầu trời xanh ngát nhìn từ sân trường Cơ sở 1.",
-      date: "Năm cuối · 2026",
-      aspect: "landscape",
-      palette: "sky"
+      palette: "butter"
     },
 
     // --- GIAI ĐOẠN 3: KỶ NIỆM THANH XUÂN ---
     {
       id: "mem-1",
       stage: "memories",
-      src: "",
-      title: "Hội bạn thân đại học",
-      caption: "Đi học có nhau, đi ăn có nhau, cả thanh xuân rực rỡ hơn nhờ mọi người.",
-      date: "2024 – 2026",
-      aspect: "square",
-      palette: "butter"
+      src: "images/ky-niem-1.jpg",
+      title: "Kỷ niệm thanh xuân 01",
+      caption: "Những khoảnh khắc đáng nhớ bên bạn bè và quãng đời sinh viên.",
+      date: "2023 – 2026",
+      aspect: "portrait",
+      palette: "blush"
     },
     {
       id: "mem-2",
       stage: "memories",
-      src: "",
-      title: "Ngày bảo vệ khóa luận",
-      caption: "Khoảnh khắc thở phào nhẹ nhõm sau bao tháng ngày miệt mài.",
-      date: "Tháng 10, 2026",
+      src: "images/ky-niem-2.jpg",
+      title: "Kỷ niệm thanh xuân 02",
+      caption: "Cảm ơn những người đã đồng hành và tạo nên một thanh xuân thật đẹp.",
+      date: "2023 – 2026",
       aspect: "portrait",
-      palette: "cream"
+      palette: "sky"
     },
     {
       id: "mem-3",
       stage: "memories",
-      src: "",
-      title: "Chuyến đi thanh xuân",
-      caption: "Những ngày nạp lại năng lượng trước khi bước vào chặng đường mới.",
-      date: "Mùa hè · 2025",
-      aspect: "landscape",
-      palette: "mist"
+      src: "images/ky-niem-3.jpg",
+      title: "Kỷ niệm thanh xuân 03",
+      caption: "Mỗi tấm ảnh là một mảnh ghép đáng quý trên chặng đường trưởng thành.",
+      date: "2023 – 2026",
+      aspect: "portrait",
+      palette: "butter"
     },
     {
       id: "mem-4",
       stage: "memories",
-      src: "",
-      title: "Bó hoa nhỏ & lời động viên",
-      caption: "Cảm ơn gia đình và bạn bè đã luôn ở bên ủng hộ Hiền.",
-      date: "Tháng 11, 2026",
-      aspect: "square",
-      palette: "sky"
+      src: "images/anh TH.jpg",
+      title: "Sinh viên Phú Yên tiêu biểu 2026",
+      caption: "Một dấu mốc tự hào cho những nỗ lực học tập và rèn luyện tại UTH.",
+      date: "Tháng 10, 2026",
+      aspect: "portrait",
+      palette: "mint"
     },
 
     // --- GIAI ĐOẠN 4: LỄ TỐT NGHIỆP ---
     {
       id: "grad-1",
       stage: "graduation",
-      src: "",
-      title: "Khoác lên lễ phục Cử nhân",
-      caption: "Sẵn sàng cho khoảnh khắc đẹp nhất ngày 27/12/2026.",
+      src: "images/le-tot-nghiep.jpg",
+      title: "Khoảnh khắc Tốt nghiệp",
+      caption: "Chính thức khép lại hành trình đại học và mở ra chương mới đầy rực rỡ.",
       date: "27/12/2026",
       aspect: "portrait",
       palette: "sky"
-    },
-    {
-      id: "grad-2",
-      stage: "graduation",
-      src: "",
-      title: "Tung mũ dưới bầu trời UTH",
-      caption: "Hẹn lưu lại tấm hình thật đẹp cùng bạn tại Sân trường CS1!",
-      date: "27/12/2026",
-      aspect: "landscape",
-      palette: "butter"
-    },
-    {
-      id: "grad-3",
-      stage: "graduation",
-      src: "",
-      title: "Khép lại một chương đẹp",
-      caption: "Chính thức trở thành Cử nhân Hệ thống thông tin quản lý.",
-      date: "27/12/2026",
-      aspect: "square",
-      palette: "cream"
     }
   ],
 
