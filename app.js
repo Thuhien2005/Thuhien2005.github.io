@@ -120,14 +120,12 @@
   }
 
   const coverAvatar = document.getElementById('coverAvatar');
-  if (MEDIA.avatarPhoto && MEDIA.avatarPhoto.trim()) {
-    const avSrc = escapeHTML(MEDIA.avatarPhoto.trim());
-    if (portraitFrame) {
-      portraitFrame.innerHTML = `<img src="${avSrc}" alt="Trần Thị Thu Hiền">`;
-    }
-    if (coverAvatar) {
-      coverAvatar.innerHTML = `<img src="${avSrc}" alt="Thu Hiền">`;
-    }
+  if (MEDIA.avatarPhoto && MEDIA.avatarPhoto.trim() && portraitFrame) {
+    portraitFrame.innerHTML = `<img src="${safeImgSrc(MEDIA.avatarPhoto)}" alt="Trần Thị Thu Hiền">`;
+  }
+  const coverSrc = (MEDIA.invitePhoto && MEDIA.invitePhoto.trim()) || (MEDIA.avatarPhoto && MEDIA.avatarPhoto.trim()) || '';
+  if (coverSrc && coverAvatar) {
+    coverAvatar.innerHTML = `<img src="${safeImgSrc(coverSrc)}" alt="Thu Hiền">`;
   }
 
   const MILESTONES = CFG.MILESTONES || [];
