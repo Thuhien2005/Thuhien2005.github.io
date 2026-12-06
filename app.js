@@ -119,15 +119,11 @@
     uthLogoSlot.innerHTML = `<img class="bk-uth-logo" src="${logoSrc}" alt="Logo Trường Đại học Giao thông vận tải TP.HCM (UTH)">`;
   }
 
-  const brandAvatar = document.getElementById('brandAvatar');
   const coverAvatar = document.getElementById('coverAvatar');
   if (MEDIA.avatarPhoto && MEDIA.avatarPhoto.trim()) {
     const avSrc = escapeHTML(MEDIA.avatarPhoto.trim());
     if (portraitFrame) {
       portraitFrame.innerHTML = `<img src="${avSrc}" alt="Trần Thị Thu Hiền">`;
-    }
-    if (brandAvatar) {
-      brandAvatar.innerHTML = `<img src="${avSrc}" alt="Thu Hiền">`;
     }
     if (coverAvatar) {
       coverAvatar.innerHTML = `<img src="${avSrc}" alt="Thu Hiền">`;
