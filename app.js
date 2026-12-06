@@ -323,6 +323,7 @@
   const contactPhoneLink = document.getElementById('contactPhoneLink');
   const callPhoneBtn = document.getElementById('callPhoneBtn');
   const zaloLinkBtn = document.getElementById('zaloLinkBtn');
+  const facebookLinkBtn = document.getElementById('facebookLinkBtn');
   if (EVENT.contactPhone) {
     if (contactPhoneLink) {
       contactPhoneLink.href = `tel:${EVENT.contactPhone}`;
@@ -331,6 +332,7 @@
     if (callPhoneBtn) callPhoneBtn.href = `tel:${EVENT.contactPhone}`;
   }
   if (zaloLinkBtn && EVENT.zaloUrl) zaloLinkBtn.href = EVENT.zaloUrl;
+  if (facebookLinkBtn && EVENT.facebookUrl) facebookLinkBtn.href = EVENT.facebookUrl;
 
   if (addCalBtn) {
     addCalBtn.addEventListener('click', () => {

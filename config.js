@@ -199,6 +199,7 @@ window.GRAD_CONFIG = {
     contactPhone: "0387835548",
     contactPhoneDisplay: "0387 835 548",
     zaloUrl: "https://zalo.me/0387835548",
+    facebookUrl: "https://www.facebook.com/thuhien.11052005",
     contactNote: "Nếu cần chỉ đường khi đến sân trường, đừng ngại gọi hoặc nhắn cho Hiền nhé!"
   },
 
