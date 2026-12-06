@@ -13,7 +13,7 @@ window.GRAD_CONFIG = {
   // Cách dùng: chép ảnh vào thư mục `images/` rồi điền tên file vào đây!
   MEDIA: {
     // Ảnh của Hiền đặt trong khung tròn ánh kim trên mặt trái thiệp mời
-    invitePhoto: "images/anh TH.jpg",
+    invitePhoto: "images/thiep-moi.jpg",
     // Logo trường UTH (đã xóa nền đen)
     uthLogo: "images/uth-logo.png",
     // Ảnh chân dung của Hiền ở mục "01 / NHÂN VẬT CHÍNH"
