@@ -88,7 +88,7 @@ window.GRAD_CONFIG = {
       notiPill: "TING TING · BẠN CÓ 1 LÁ THƯ MỚI 💌",
       coverDear: "Xin chào,",
       coverBubbleTitle: "🌻 Tin vui nhỏ từ Thu Hiền nè!",
-      coverBubbleHtml: "Sau hành trình thanh xuân tại UTH (2023 – 2026), cuối cùng <strong>Hiền cũng sắp chính thức tốt nghiệp rồi!</strong><br>Hiền có gửi riêng cho bạn một tấm thiệp nho nhỏ bên trong, bấm mở ra xem nhé 💙",
+      coverBubbleHtml: "Sau hành trình học tập tại UTH, cuối cùng <strong>Thu Hiền cũng sắp chính thức tốt nghiệp rồi!</strong><br>Thu Hiền có gửi riêng cho bạn một tấm thiệp nho nhỏ bên trong, bấm mở ra xem nhé 💙",
       coverBtnText: "Mở thư từ Hiền",
       heroSubtitleHtml: "Một hành trình thanh xuân khép lại thật đẹp, mở ra chương mới đầy rực rỡ.<br>Hiền thật sự hạnh phúc khi được chia sẻ khoảnh khắc này cùng bạn.",
       closingDefaultGuest: "bạn",
