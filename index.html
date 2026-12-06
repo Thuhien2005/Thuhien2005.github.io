@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203b">
+  <link rel="stylesheet" href="style.css?v=20261206">
 </head>
 <body class="cover-locked">
   <!-- Ambient Pastel Background Blobs -->
@@ -295,15 +295,6 @@
             </dl>
           </div>
         </div>
-
-        <!-- Dấu ấn tại UTH -->
-        <div class="milestones-wrap reveal">
-          <div class="milestones-head">
-            <span class="section-kicker">NHỮNG DẤU ẤN ĐÁNG NHỚ · 15/09/2023 – 26/09/2026</span>
-            <h3>Hành trình thanh xuân tại UTH</h3>
-          </div>
-          <div id="milestonesGrid" class="milestones-grid"></div>
-        </div>
       </div>
     </section>
 
@@ -504,7 +495,7 @@
     <section id="gallery" class="section section-gallery">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="section-kicker">04 / HÀNH TRÌNH THANH XUÂN</span>
+          <span class="section-kicker">04 / ALBUM ẢNH</span>
           <h2 class="section-title">Album kỷ niệm của Hiền</h2>
           <p class="section-desc">
             Chọn từng chặng kỷ niệm bên dưới để mở xem toàn bộ album ảnh theo giai đoạn nhé!
@@ -515,7 +506,11 @@
         <div id="albumCoversGrid" class="album-covers-grid reveal"></div>
 
         <div class="album-all-wrap reveal">
-          <button type="button" id="openAllAlbumBtn" class="btn btn-primary btn-luxe">
+          <button type="button" id="openUploadPhotoBtn" class="btn btn-primary btn-luxe">
+            <span aria-hidden="true">📸</span>
+            <span>Chụp ảnh / Gửi ảnh cùng Hiền</span>
+          </button>
+          <button type="button" id="openAllAlbumBtn" class="btn btn-outline btn-luxe-secondary">
             <span id="openAllAlbumText">Xem toàn bộ album ảnh</span>
             <span aria-hidden="true">↗</span>
           </button>
@@ -542,7 +537,7 @@
             <span id="sponsorKicker" class="sponsor-kicker">DIAMOND SPONSOR · ĐỘC QUYỀN 2023 – 2026</span>
             <h2 id="sponsorTitle" class="section-title">Gia Đình Thân Yêu</h2>
             <p id="sponsorMessage" class="sponsor-message">
-              Cảm ơn Ba, Mẹ, Chị Hai và 2 em gái — những nhà tài trợ kim cương chưa bao giờ cạn vốn yêu thương, đã luôn đồng hành, tiếp sức và là điểm tựa vững chắc nhất để Hiền chạm tay vào tấm bằng Cử nhân tại UTH! 💛
+              Cảm ơn Ba, Mẹ, Chị Hai, hai em gái và gia đình mình — những nhà tài trợ kim cương chưa bao giờ cạn vốn yêu thương, đã luôn đồng hành, tiếp sức và là điểm tựa vững chắc nhất để Con đi đến được hành trình này! Là Người mà tin con nhất ngay cả khi con không tin vào chính bản thân mình 💛
             </p>
             <div id="sponsorTags" class="sponsor-tags"></div>
           </div>
@@ -600,6 +595,60 @@
       <span>Album</span>
     </a>
   </nav>
+
+  <!-- ==================== UPLOAD / CAMERA PHOTO MODAL ==================== -->
+  <div id="uploadPhotoModal" class="upload-modal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" hidden>
+    <div class="album-modal-backdrop" id="uploadModalBackdrop"></div>
+    <div class="upload-modal-card">
+      <div class="upload-modal-head">
+        <div>
+          <span class="section-kicker" style="margin-bottom:2px;">LƯU GIỮ KHOẢNH KHẮC</span>
+          <h3 id="uploadModalTitle">Chụp ảnh / Gửi ảnh cùng Hiền</h3>
+        </div>
+        <button type="button" id="uploadModalClose" class="album-close-btn" aria-label="Đóng khung gửi ảnh">✕</button>
+      </div>
+
+      <form id="uploadPhotoForm" class="upload-form" novalidate>
+        <!-- Hidden File Inputs: Camera & Gallery -->
+        <input id="cameraPhotoInput" type="file" accept="image/*" capture="environment" hidden>
+        <input id="galleryPhotoInput" type="file" accept="image/*" hidden>
+
+        <div class="upload-picker-row">
+          <button type="button" id="pickCameraBtn" class="upload-pick-btn primary">
+            <span aria-hidden="true">📷</span>
+            <strong>Chụp ảnh ngay</strong>
+            <small>Mở camera điện thoại</small>
+          </button>
+          <button type="button" id="pickGalleryBtn" class="upload-pick-btn">
+            <span aria-hidden="true">🖼️</span>
+            <strong>Chọn từ thư viện</strong>
+            <small>Tải ảnh có sẵn</small>
+          </button>
+        </div>
+
+        <div id="uploadPreviewWrap" class="upload-preview-wrap" hidden>
+          <img id="uploadPreviewImg" src="" alt="Ảnh xem trước">
+          <button type="button" id="clearPhotoBtn" class="upload-clear-btn" aria-label="Chọn ảnh khác">✕ Đổi ảnh</button>
+        </div>
+
+        <div class="field-group">
+          <label for="photoSender">Tên của bạn <span class="req">*</span></label>
+          <input id="photoSender" type="text" placeholder="Ví dụ: Minh Anh, Hội bạn HTTTQL..." required maxlength="80">
+        </div>
+
+        <div class="field-group">
+          <label for="photoCaption">Chú thích ngắn (không bắt buộc)</label>
+          <input id="photoCaption" type="text" placeholder="Ví dụ: Check-in sân trường CS1 cùng Thu Hiền!" maxlength="200">
+        </div>
+
+        <button type="submit" id="submitPhotoBtn" class="btn btn-primary btn-full">
+          <span>Lưu ảnh vào Album ngay ✦</span>
+        </button>
+
+        <p id="uploadStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
 
   <!-- ==================== FULL ALBUM MODAL ==================== -->
   <div id="albumModal" class="album-modal" role="dialog" aria-modal="true" aria-labelledby="albumModalTitle" hidden>
@@ -663,7 +712,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261203b"></script>
-  <script src="app.js?v=20261203b"></script>
+  <script src="config.js?v=20261206"></script>
+  <script src="app.js?v=20261206"></script>
 </body>
 </html>

@@ -15,9 +15,11 @@
   const LOCAL_KEY = 'thuhien-grad-wishes-v2';
 
   const STAGE_ICONS = {
-    pre: '🌻',
     campus: '🏛️',
-    memories: '📸',
+    club: '🎉',
+    friends: '📸',
+    guest: '📷',
+    pre: '🌻',
     graduation: '🎓'
   };
 
@@ -380,22 +382,29 @@
   const albumModalTitle = document.getElementById('albumModalTitle');
   const loadMoreBtn = document.getElementById('loadMorePhotosBtn');
 
+  const LOCAL_PHOTOS_KEY = 'thuhien-grad-guest-photos-v1';
   let activeStage = 'all';
   let visibleLimit = 24;
   let currentFiltered = [];
+  let guestPhotos = [];
 
   const COVER_PALETTES = ['sky', 'butter', 'blush', 'mint'];
 
+  function getAllPhotos() {
+    return [...PHOTOS, ...guestPhotos];
+  }
+
   function getFilteredPhotos(stageId) {
-    if (stageId === 'all') return PHOTOS;
-    return PHOTOS.filter((p) => p.stage === stageId);
+    const combined = getAllPhotos();
+    if (stageId === 'all') return combined;
+    return combined.filter((p) => p.stage === stageId);
   }
 
   function renderAlbumCovers() {
     if (!albumCoversGrid) return;
     const realStages = STAGES.filter((s) => s.id !== 'all');
     if (openAllAlbumText) {
-      openAllAlbumText.textContent = `Xem toàn bộ ${PHOTOS.length} khoảnh khắc`;
+      openAllAlbumText.textContent = `Xem toàn bộ ${getAllPhotos().length} khoảnh khắc`;
     }
 
     albumCoversGrid.innerHTML = realStages.map((st, idx) => {
@@ -668,6 +677,10 @@
       if (e.key === 'ArrowRight') stepLightbox(1);
       return;
     }
+    if (uploadPhotoModal && !uploadPhotoModal.hidden && e.key === 'Escape') {
+      closeUploadModal();
+      return;
+    }
     if (albumModal && !albumModal.hidden && e.key === 'Escape') {
       closeAlbumModal();
     }
@@ -693,9 +706,254 @@
     }, { passive: true });
   }
 
+  /* -------------------- 5B. INSTANT CAMERA / UPLOAD PHOTO TO ALBUM -------------------- */
+  const openUploadPhotoBtn = document.getElementById('openUploadPhotoBtn');
+  const uploadPhotoModal = document.getElementById('uploadPhotoModal');
+  const uploadModalBackdrop = document.getElementById('uploadModalBackdrop');
+  const uploadModalClose = document.getElementById('uploadModalClose');
+  const uploadPhotoForm = document.getElementById('uploadPhotoForm');
+  const cameraPhotoInput = document.getElementById('cameraPhotoInput');
+  const galleryPhotoInput = document.getElementById('galleryPhotoInput');
+  const pickCameraBtn = document.getElementById('pickCameraBtn');
+  const pickGalleryBtn = document.getElementById('pickGalleryBtn');
+  const uploadPreviewWrap = document.getElementById('uploadPreviewWrap');
+  const uploadPreviewImg = document.getElementById('uploadPreviewImg');
+  const clearPhotoBtn = document.getElementById('clearPhotoBtn');
+  const photoSenderInput = document.getElementById('photoSender');
+  const photoCaptionInput = document.getElementById('photoCaption');
+  const submitPhotoBtn = document.getElementById('submitPhotoBtn');
+  const uploadStatus = document.getElementById('uploadStatus');
+
+  let preparedPhotoDataUrl = '';
+
+  if (rawGuest && photoSenderInput && !photoSenderInput.value) {
+    photoSenderInput.value = rawGuest;
+  }
+
+  function openUploadModal() {
+    if (!uploadPhotoModal) return;
+    uploadPhotoModal.hidden = false;
+    document.body.classList.add('lightbox-open');
+    if (uploadStatus) {
+      uploadStatus.textContent = '';
+      uploadStatus.classList.remove('is-error');
+    }
+  }
+
+  function closeUploadModal() {
+    if (!uploadPhotoModal) return;
+    uploadPhotoModal.hidden = true;
+    if ((!albumModal || albumModal.hidden) && (!lightbox || lightbox.hidden)) {
+      document.body.classList.remove('lightbox-open');
+    }
+  }
+
+  function clearSelectedPhoto() {
+    preparedPhotoDataUrl = '';
+    if (cameraPhotoInput) cameraPhotoInput.value = '';
+    if (galleryPhotoInput) galleryPhotoInput.value = '';
+    if (uploadPreviewImg) uploadPreviewImg.src = '';
+    if (uploadPreviewWrap) uploadPreviewWrap.hidden = true;
+  }
+
+  function compressImageToDataURL(file, maxDim = 1400, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Không đọc được ảnh'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('File không phải ảnh hợp lệ'));
+        img.onload = () => {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFileSelected(file) {
+    if (!file) return;
+    if (uploadStatus) {
+      uploadStatus.classList.remove('is-error');
+      uploadStatus.textContent = 'Đang xử lý ảnh...';
+    }
+    try {
+      preparedPhotoDataUrl = await compressImageToDataURL(file);
+      if (uploadPreviewImg) uploadPreviewImg.src = preparedPhotoDataUrl;
+      if (uploadPreviewWrap) uploadPreviewWrap.hidden = false;
+      if (uploadStatus) uploadStatus.textContent = '';
+    } catch {
+      clearSelectedPhoto();
+      if (uploadStatus) {
+        uploadStatus.textContent = 'Không đọc được ảnh này, bạn chọn ảnh khác nhé!';
+        uploadStatus.classList.add('is-error');
+      }
+    }
+  }
+
+  if (openUploadPhotoBtn) openUploadPhotoBtn.addEventListener('click', openUploadModal);
+  if (uploadModalClose) uploadModalClose.addEventListener('click', closeUploadModal);
+  if (uploadModalBackdrop) uploadModalBackdrop.addEventListener('click', closeUploadModal);
+  if (pickCameraBtn && cameraPhotoInput) pickCameraBtn.addEventListener('click', () => cameraPhotoInput.click());
+  if (pickGalleryBtn && galleryPhotoInput) pickGalleryBtn.addEventListener('click', () => galleryPhotoInput.click());
+  if (clearPhotoBtn) clearPhotoBtn.addEventListener('click', clearSelectedPhoto);
+
+  if (cameraPhotoInput) {
+    cameraPhotoInput.addEventListener('change', (e) => handleFileSelected(e.target.files?.[0]));
+  }
+  if (galleryPhotoInput) {
+    galleryPhotoInput.addEventListener('change', (e) => handleFileSelected(e.target.files?.[0]));
+  }
+
+  function mapRemotePhoto(p, i) {
+    return {
+      id: p.id || `guest-remote-${i}`,
+      stage: p.stage || 'guest',
+      src: p.src || '',
+      title: p.sender ? `Ảnh từ ${p.sender}` : 'Ảnh từ khách mời',
+      caption: p.caption || 'Khoảnh khắc kỷ niệm cùng Thu Hiền.',
+      date: formatRelativeTime(p.createdAt) || 'Khách mời gửi',
+      aspect: 'portrait',
+      palette: 'mint'
+    };
+  }
+
+  function getLocalGuestPhotos() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(LOCAL_PHOTOS_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async function loadGuestPhotos() {
+    if (API) {
+      try {
+        const sep = API.includes('?') ? '&' : '?';
+        const res = await fetch(`${API}${sep}action=photos`);
+        const data = await res.json();
+        if (data && Array.isArray(data.photos)) {
+          guestPhotos = data.photos.map(mapRemotePhoto).reverse();
+          renderAlbumCovers();
+          renderStageTabs();
+          renderGallery();
+          return;
+        }
+      } catch {
+        // Fallback to local guest photos
+      }
+    }
+    guestPhotos = getLocalGuestPhotos();
+    renderAlbumCovers();
+    renderStageTabs();
+    renderGallery();
+  }
+
+  if (uploadPhotoForm) {
+    uploadPhotoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sender = (photoSenderInput?.value || '').trim();
+      const caption = (photoCaptionInput?.value || '').trim();
+
+      if (!preparedPhotoDataUrl) {
+        if (uploadStatus) {
+          uploadStatus.textContent = 'Bạn hãy chụp ảnh hoặc chọn 1 ảnh từ thư viện trước nhé!';
+          uploadStatus.classList.add('is-error');
+        }
+        return;
+      }
+      if (!sender) {
+        if (uploadStatus) {
+          uploadStatus.textContent = 'Bạn vui lòng nhập tên của mình nhé!';
+          uploadStatus.classList.add('is-error');
+        }
+        return;
+      }
+
+      if (submitPhotoBtn) submitPhotoBtn.disabled = true;
+      if (uploadStatus) {
+        uploadStatus.classList.remove('is-error');
+        uploadStatus.textContent = 'Đang lưu ảnh vào Album...';
+      }
+
+      const newPhotoItem = {
+        id: `guest-local-${Date.now()}`,
+        stage: 'guest',
+        src: preparedPhotoDataUrl,
+        title: `Ảnh từ ${sender}`,
+        caption: caption || 'Khoảnh khắc kỷ niệm cùng Thu Hiền.',
+        date: 'Vừa gửi',
+        aspect: 'portrait',
+        palette: 'mint'
+      };
+
+      try {
+        if (API) {
+          await fetch(API, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadPhoto',
+              sender,
+              caption,
+              stage: 'guest',
+              guest: rawGuest,
+              imageBase64: preparedPhotoDataUrl
+            })
+          });
+        } else {
+          const localList = [newPhotoItem, ...getLocalGuestPhotos()].slice(0, 12);
+          try { localStorage.setItem(LOCAL_PHOTOS_KEY, JSON.stringify(localList)); } catch {}
+        }
+
+        guestPhotos = [newPhotoItem, ...guestPhotos];
+        renderAlbumCovers();
+        renderStageTabs();
+        renderGallery();
+        launchConfetti(38);
+        showToast('Đã lưu ảnh vào Album kỷ niệm 📸');
+
+        clearSelectedPhoto();
+        uploadPhotoForm.reset();
+        if (rawGuest && photoSenderInput) photoSenderInput.value = rawGuest;
+        closeUploadModal();
+        openAlbumModal('guest');
+
+        if (API) setTimeout(loadGuestPhotos, 3500);
+      } catch {
+        if (uploadStatus) {
+          uploadStatus.textContent = 'Gửi ảnh chưa thành công, bạn thử lại nhé!';
+          uploadStatus.classList.add('is-error');
+        }
+      } finally {
+        if (submitPhotoBtn) submitPhotoBtn.disabled = false;
+      }
+    });
+  }
+
   renderAlbumCovers();
   renderStageTabs();
   renderGallery();
+  loadGuestPhotos();
 
   /* -------------------- 6. WISHES & GUESTBOOK -------------------- */
   const wishForm = document.getElementById('wishForm');

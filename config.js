@@ -26,7 +26,7 @@ window.GRAD_CONFIG = {
     kicker: "DIAMOND SPONSOR · ĐỘC QUYỀN 2023 – 2026",
     title: "Gia Đình Thân Yêu",
     photo: "images/Gia đình.jpg",
-    message: "Cảm ơn Ba, Mẹ, Chị Hai và 2 em gái — những nhà tài trợ kim cương chưa bao giờ cạn vốn yêu thương, đã luôn đồng hành, tiếp sức và là điểm tựa vững chắc nhất để Hiền chạm tay vào tấm bằng Cử nhân tại UTH! 💛",
+    message: "Cảm ơn Ba, Mẹ, Chị Hai, hai em gái và gia đình mình — những nhà tài trợ kim cương chưa bao giờ cạn vốn yêu thương, đã luôn đồng hành, tiếp sức và là điểm tựa vững chắc nhất để Con đi đến được hành trình này! Là Người mà tin con nhất ngay cả khi con không tin vào chính bản thân mình 💛",
     tags: [
       "💎 Tài trợ 100% yêu thương",
       "🌻 Tiếp sức mọi chặng đường",
@@ -35,30 +35,30 @@ window.GRAD_CONFIG = {
     // Ảnh riêng các thành viên
     members: [
       {
-        name: "Ba & Mẹ",
-        role: "Nhà tài trợ chính",
+        name: "Ba Mẹ",
+        role: "Nhà tài trợ chính, người luôn vất vả ở phía sau để tiếp bước cho con.",
         icon: "💛",
         palette: "butter",
         src: "images/ba me.jpg"
       },
       {
         name: "Chị Hai",
-        role: "Cố vấn & Đồng hành",
+        role: "Người luôn ở đó, lắng nghe và động viên tinh thần cho Em.",
         icon: "🌸",
         palette: "blush",
         src: "images/Chị hai.jpg",
         imgStyle: "object-position: 45% 86%; transform: scale(2.15); transform-origin: 45% 76%;"
       },
       {
-        name: "Em Quyên",
-        role: "Nguồn năng lượng vui vẻ",
+        name: "Bé Quyên",
+        role: "Nhỏ tuổi hơn nhưng mà cũng trưởng thành rồi, luôn dành cho Chị những điều nhẹ nhàng nhất.",
         icon: "💙",
         palette: "sky",
         src: "images/Em Quyên.jpg"
       },
       {
-        name: "Em Duyên",
-        role: "Cổ động viên nhí",
+        name: "Bé Út",
+        role: "Điệu nhất nhà mà cũng hay hỏi chị sao rồi.",
         icon: "🌿",
         palette: "mint",
         src: "images/em duyen.jpg",
@@ -204,34 +204,21 @@ window.GRAD_CONFIG = {
 
   // Các giai đoạn trong Album ảnh
   GALLERY_STAGES: [
-    { id: "all", label: "Tất cả khoảnh khắc", subtitle: "Trọn vẹn hành trình thanh xuân" },
-    { id: "pre", label: "Pre-Graduation", subtitle: "Những khung hình trước ngày lễ lớn" },
-    { id: "campus", label: "Ngày đi học", subtitle: "Giảng đường, thư viện & góc sân UTH" },
-    { id: "memories", label: "Kỷ niệm thanh xuân", subtitle: "Bạn bè, đồ án & những ngày đáng nhớ" },
-    { id: "graduation", label: "Lễ tốt nghiệp", subtitle: "Khoảnh khắc chạm tay vào tấm bằng cử nhân" }
+    { id: "all", label: "Tất cả khoảnh khắc", subtitle: "Trọn vẹn hành trình thanh xuân tại UTH" },
+    { id: "campus", label: "Ngày đi học", subtitle: "Giảng đường, học tập & dấu ấn sinh viên UTH" },
+    { id: "club", label: "Vui chơi & CLB", subtitle: "Những hoạt động sôi nổi & khoảnh khắc tuổi trẻ" },
+    { id: "friends", label: "Bạn bè & Kỷ niệm", subtitle: "Những người đồng hành làm thanh xuân rực rỡ hơn" },
+    { id: "guest", label: "Ảnh từ khách mời", subtitle: "Khoảnh khắc chụp cùng Hiền do bạn bè gửi trực tiếp" }
   ],
 
   /**
    * DANH SÁCH ẢNH — Có thể thêm bao nhiêu ảnh tùy thích!
    * Cách thêm ảnh thật:
-   * 1. Bỏ file ảnh vào thư mục `images/` (ví dụ: `images/pre-01.jpg`).
-   * 2. Điền đường dẫn vào trường `src`, ví dụ: src: "images/pre-01.jpg".
-   * Nếu `src` để trống "", website sẽ hiển thị thẻ khung ảnh mẫu nghệ thuật.
+   * 1. Bỏ file ảnh vào thư mục `images/` (ví dụ: `images/ban-be-1.jpg`).
+   * 2. Điền đường dẫn vào trường `src`, ví dụ: src: "images/ban-be-1.jpg".
    */
   PHOTOS: [
-    // --- GIAI ĐOẠN 1: PRE-GRADUATION ---
-    {
-      id: "pre-1",
-      stage: "pre",
-      src: "images/pre-1.jpg",
-      title: "Khoảnh khắc Pre-Graduation",
-      caption: "Gói ghém thanh xuân rực rỡ trước thềm lễ tốt nghiệp tại UTH.",
-      date: "2026",
-      aspect: "portrait",
-      palette: "sky"
-    },
-
-    // --- GIAI ĐOẠN 2: NGÀY ĐI HỌC ---
+    // --- CHẶNG 1: NGÀY ĐI HỌC ---
     {
       id: "campus-1",
       stage: "campus",
@@ -240,59 +227,69 @@ window.GRAD_CONFIG = {
       caption: "Hành trình học tập 15/09/2023 – 26/09/2026 ngành Hệ thống thông tin quản lý.",
       date: "2023 – 2026",
       aspect: "portrait",
-      palette: "butter"
-    },
-
-    // --- GIAI ĐOẠN 3: KỶ NIỆM THANH XUÂN ---
-    {
-      id: "mem-1",
-      stage: "memories",
-      src: "images/ky-niem-1.jpg",
-      title: "Kỷ niệm thanh xuân 01",
-      caption: "Những khoảnh khắc đáng nhớ bên bạn bè và quãng đời sinh viên.",
-      date: "2023 – 2026",
-      aspect: "portrait",
-      palette: "blush"
-    },
-    {
-      id: "mem-2",
-      stage: "memories",
-      src: "images/ky-niem-2.jpg",
-      title: "Kỷ niệm thanh xuân 02",
-      caption: "Cảm ơn những người đã đồng hành và tạo nên một thanh xuân thật đẹp.",
-      date: "2023 – 2026",
-      aspect: "portrait",
       palette: "sky"
     },
     {
-      id: "mem-3",
-      stage: "memories",
-      src: "images/ky-niem-3.jpg",
-      title: "Kỷ niệm thanh xuân 03",
-      caption: "Mỗi tấm ảnh là một mảnh ghép đáng quý trên chặng đường trưởng thành.",
-      date: "2023 – 2026",
-      aspect: "portrait",
-      palette: "butter"
-    },
-    {
-      id: "mem-4",
-      stage: "memories",
+      id: "campus-2",
+      stage: "campus",
       src: "images/anh TH.jpg",
       title: "Sinh viên Phú Yên tiêu biểu 2026",
       caption: "Một dấu mốc tự hào cho những nỗ lực học tập và rèn luyện tại UTH.",
       date: "Tháng 10, 2026",
       aspect: "portrait",
-      palette: "mint"
+      palette: "butter"
     },
 
-    // --- GIAI ĐOẠN 4: LỄ TỐT NGHIỆP ---
+    // --- CHẶNG 2: VUI CHƠI & CLB ---
     {
-      id: "grad-1",
-      stage: "graduation",
+      id: "club-1",
+      stage: "club",
+      src: "images/ky-niem-1.jpg",
+      title: "Hoạt động & Câu lạc bộ",
+      caption: "Những ngày năng nổ tham gia hoạt động, vừa học vừa chơi hết mình.",
+      date: "2023 – 2026",
+      aspect: "portrait",
+      palette: "blush"
+    },
+    {
+      id: "club-2",
+      stage: "club",
+      src: "images/pre-1.jpg",
+      title: "Góc thanh xuân rực rỡ",
+      caption: "Lưu lại những nụ cười và năng lượng tươi trẻ thời sinh viên.",
+      date: "2024 – 2026",
+      aspect: "portrait",
+      palette: "sky"
+    },
+
+    // --- CHẶNG 3: BẠN BÈ & KỶ NIỆM ---
+    {
+      id: "friends-1",
+      stage: "friends",
+      src: "images/ky-niem-2.jpg",
+      title: "Kỷ niệm cùng bạn bè 01",
+      caption: "Cảm ơn những người bạn đã đồng hành và tạo nên một thanh xuân thật đẹp.",
+      date: "2023 – 2026",
+      aspect: "portrait",
+      palette: "butter"
+    },
+    {
+      id: "friends-2",
+      stage: "friends",
+      src: "images/ky-niem-3.jpg",
+      title: "Kỷ niệm cùng bạn bè 02",
+      caption: "Mỗi tấm ảnh là một mảnh ghép đáng quý trên chặng đường trưởng thành.",
+      date: "2023 – 2026",
+      aspect: "portrait",
+      palette: "mint"
+    },
+    {
+      id: "friends-3",
+      stage: "friends",
       src: "images/le-tot-nghiep.jpg",
-      title: "Khoảnh khắc Tốt nghiệp",
-      caption: "Chính thức khép lại hành trình đại học và mở ra chương mới đầy rực rỡ.",
-      date: "27/12/2026",
+      title: "Lưu giữ thanh xuân",
+      caption: "Khép lại quãng đời sinh viên đầy ắp tiếng cười bên nhau.",
+      date: "2026",
       aspect: "portrait",
       palette: "sky"
     }
