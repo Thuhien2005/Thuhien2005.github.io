@@ -203,88 +203,516 @@ window.GRAD_CONFIG = {
     contactNote: "Nếu cần chỉ đường khi đến sân trường, đừng ngại gọi hoặc nhắn cho Hiền nhé!"
   },
 
-  // 4 chặng trong Album ảnh (gọn gàng với icon, chừa sẵn chặng Pre-Graduation & Ảnh từ khách mời)
+  // 5 tấm Pre-Graduation nổi bật riêng (khi chụp xong chỉ cần điền đường dẫn ảnh vào trường src!)
+  PRE_GRAD_PHOTOS: [
+    { id: "pre-01", src: "", title: "Pre-Graduation 01", caption: "Khoảnh khắc nổi bật trước ngày tốt nghiệp.", date: "Tháng 12, 2026" },
+    { id: "pre-02", src: "", title: "Pre-Graduation 02", caption: "Áo dài & nụ cười tuổi 21.", date: "Tháng 12, 2026" },
+    { id: "pre-03", src: "", title: "Pre-Graduation 03", caption: "Góc nắng đẹp trước thềm lễ lớn.", date: "Tháng 12, 2026" },
+    { id: "pre-04", src: "", title: "Pre-Graduation 04", caption: "Gói ghém thanh xuân rực rỡ.", date: "Tháng 12, 2026" },
+    { id: "pre-05", src: "", title: "Pre-Graduation 05", caption: "Sẵn sàng cho ngày 27/12/2026.", date: "Tháng 12, 2026" }
+  ],
+
+  // 4 chặng Album ảnh (gọn gàng với icon)
   GALLERY_STAGES: [
     { id: "all", label: "Tất cả", subtitle: "Trọn vẹn khoảnh khắc thanh xuân của Thu Hiền" },
-    { id: "campus", label: "Thanh xuân & Kỷ niệm", subtitle: "Những ngày đi học, du lịch & khoảnh khắc đáng nhớ" },
-    { id: "honors", label: "Dấu ấn & Vinh danh", subtitle: "SV5T, giấy khen & những thành quả đáng tự hào" },
-    { id: "pre", label: "Pre-Graduation", subtitle: "Sắp cập nhật bộ ảnh Pre-Graduation của Hiền" },
+    { id: "honors", label: "Dấu ấn", subtitle: "SV5T, vinh danh & những thành quả đáng tự hào" },
+    { id: "campus", label: "Học & Bạn bè", subtitle: "Giảng đường UTH và những người bạn đồng hành" },
+    { id: "club", label: "Vui chơi CLB", subtitle: "Những hoạt động sôi nổi & khoảnh khắc tuổi trẻ" },
     { id: "guest", label: "Ảnh từ khách mời", subtitle: "Khoảnh khắc chụp cùng Hiền do bạn bè gửi trực tiếp" }
   ],
 
-  /**
-   * DANH SÁCH ẢNH — Có thể thêm bao nhiêu ảnh tùy thích!
-   * Cách thêm ảnh thật:
-   * 1. Bỏ file ảnh vào thư mục `images/` (ví dụ: `images/sv5t-1.jpg`).
-   * 2. Thêm 1 khối vào mảng PHOTOS bên dưới với `stage` là "campus" | "honors" | "pre" | "guest".
-   */
   PHOTOS: [
-    // --- CHẶNG 1: THANH XUÂN & KỶ NIỆM ---
-    {
-      id: "campus-1",
-      stage: "campus",
-      src: "images/ngay-di-hoc.jpg",
-      title: "Nắng chiều tuổi 21",
-      caption: "Góc nắng nhẹ sau giờ học — lưu giữ những ngày sinh viên bình yên.",
-      date: "2023 – 2026",
-      aspect: "portrait",
-      palette: "sky"
-    },
-    {
-      id: "campus-2",
-      stage: "campus",
-      src: "images/ky-niem-1.jpg",
-      title: "Sắc xanh dịu dàng",
-      caption: "Một chiều nắng đẹp cùng bó cẩm tú cầu xanh pastel.",
-      date: "2026",
-      aspect: "portrait",
-      palette: "sky"
-    },
-    {
-      id: "campus-3",
-      stage: "campus",
-      src: "images/ky-niem-2.jpg",
-      title: "Lưu giữ thanh xuân",
-      caption: "Gói ghém những khoảnh khắc trong trẻo trước thềm tốt nghiệp.",
-      date: "2026",
-      aspect: "portrait",
-      palette: "butter"
-    },
-    {
-      id: "campus-4",
-      stage: "campus",
-      src: "images/pre-1.jpg",
-      title: "Biển xanh & nắng vàng",
-      caption: "Chuyến đi nạp lại năng lượng thật rực rỡ giữa quãng đời sinh viên.",
-      date: "2025",
-      aspect: "portrait",
-      palette: "sky"
-    },
-    {
-      id: "campus-5",
-      stage: "campus",
-      src: "images/le-tot-nghiep.jpg",
-      title: "Giữa vườn hoa tím",
-      caption: "Những ngày rong chơi và tận hưởng tuổi trẻ hết mình.",
-      date: "2025",
-      aspect: "portrait",
-      palette: "blush"
-    },
-
-    // --- CHẶNG 2: DẤU ẤN & VINH DANH ---
-    {
-      id: "honors-1",
-      stage: "honors",
-      src: "images/anh TH.jpg",
-      title: "Sinh viên Phú Yên tiêu biểu 2026",
-      caption: "Một dấu mốc tự hào cho những nỗ lực học tập và rèn luyện tại UTH.",
-      date: "Tháng 10, 2026",
-      aspect: "portrait",
-      palette: "butter"
-    }
-
-    // --- CHẶNG 3: PRE-GRADUATION (chừa sẵn — khi có ảnh chỉ cần thêm khối { id: "pre-1", stage: "pre", src: "images/...", title: "...", caption: "...", date: "2026", aspect: "portrait", palette: "sky" } vào đây!) ---
-  ],
+  {
+    "id": "da-01",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-01.jpg",
+    "title": "Dấu ấn #01",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "da-02",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-02.jpg",
+    "title": "Dấu ấn #02",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "da-03",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-03.jpg",
+    "title": "Dấu ấn #03",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "da-04",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-04.jpg",
+    "title": "Dấu ấn #04",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "da-05",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-05.jpg",
+    "title": "Dấu ấn #05",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "da-06",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-06.jpg",
+    "title": "Dấu ấn #06",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "da-07",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-07.jpg",
+    "title": "Dấu ấn #07",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "da-08",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-08.jpg",
+    "title": "Dấu ấn #08",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
+    "id": "hb-01",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-01.jpg",
+    "title": "Học & Bạn bè #01",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-02",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-02.jpg",
+    "title": "Học & Bạn bè #02",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-03",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-03.jpg",
+    "title": "Học & Bạn bè #03",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-04",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-04.jpg",
+    "title": "Học & Bạn bè #04",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-05",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-05.jpg",
+    "title": "Học & Bạn bè #05",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-06",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-06.jpg",
+    "title": "Học & Bạn bè #06",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-07",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-07.jpg",
+    "title": "Học & Bạn bè #07",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-08",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-08.jpg",
+    "title": "Học & Bạn bè #08",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-09",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-09.jpg",
+    "title": "Học & Bạn bè #09",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-10",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-10.jpg",
+    "title": "Học & Bạn bè #10",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-11",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-11.jpg",
+    "title": "Học & Bạn bè #11",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-12",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-12.jpg",
+    "title": "Học & Bạn bè #12",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-13",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-13.jpg",
+    "title": "Học & Bạn bè #13",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-14",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-14.jpg",
+    "title": "Học & Bạn bè #14",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-15",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-15.jpg",
+    "title": "Học & Bạn bè #15",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-16",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-16.jpg",
+    "title": "Học & Bạn bè #16",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-17",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-17.jpg",
+    "title": "Học & Bạn bè #17",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
+    "id": "clb-01",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-01.jpg",
+    "title": "Vui chơi CLB #01",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-02",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-02.jpg",
+    "title": "Vui chơi CLB #02",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-03",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-03.jpg",
+    "title": "Vui chơi CLB #03",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-04",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-04.jpg",
+    "title": "Vui chơi CLB #04",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-05",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-05.jpg",
+    "title": "Vui chơi CLB #05",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-06",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-06.jpg",
+    "title": "Vui chơi CLB #06",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-07",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-07.jpg",
+    "title": "Vui chơi CLB #07",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-08",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-08.jpg",
+    "title": "Vui chơi CLB #08",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-09",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-09.jpg",
+    "title": "Vui chơi CLB #09",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-10",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-10.jpg",
+    "title": "Vui chơi CLB #10",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-11",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-11.jpg",
+    "title": "Vui chơi CLB #11",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-12",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-12.jpg",
+    "title": "Vui chơi CLB #12",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-13",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-13.jpg",
+    "title": "Vui chơi CLB #13",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-14",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-14.jpg",
+    "title": "Vui chơi CLB #14",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-15",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-15.jpg",
+    "title": "Vui chơi CLB #15",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-16",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-16.jpg",
+    "title": "Vui chơi CLB #16",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-17",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-17.jpg",
+    "title": "Vui chơi CLB #17",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-18",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-18.jpg",
+    "title": "Vui chơi CLB #18",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-19",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-19.jpg",
+    "title": "Vui chơi CLB #19",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-20",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-20.jpg",
+    "title": "Vui chơi CLB #20",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-21",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-21.jpg",
+    "title": "Vui chơi CLB #21",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-22",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-22.jpg",
+    "title": "Vui chơi CLB #22",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-23",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-23.jpg",
+    "title": "Vui chơi CLB #23",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-24",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-24.jpg",
+    "title": "Vui chơi CLB #24",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "blush"
+  }
+],
 
   // Một vài lời chúc mở màn (chỉ hiển thị khi sổ lưu niệm chưa có lời chúc nào)
   SAMPLE_WISHES: [

@@ -15,10 +15,11 @@
   const LOCAL_KEY = 'thuhien-grad-wishes-v2';
 
   const STAGE_ICONS = {
-    campus: '🌸',
     honors: '🏆',
-    pre: '🌻',
-    guest: '📷'
+    campus: '🏛️',
+    club: '🎉',
+    guest: '📷',
+    pre: '🌻'
   };
 
   /* -------------------- HELPERS -------------------- */
@@ -367,6 +368,8 @@
   const photoCounterEl = document.getElementById('photoCounter');
   const galleryGridEl = document.getElementById('galleryGrid');
   const galleryMoreWrap = document.getElementById('galleryMoreWrap');
+  const PRE_GRAD = CFG.PRE_GRAD_PHOTOS || [];
+  const preGradGrid = document.getElementById('preGradGrid');
   const albumCoversGrid = document.getElementById('albumCoversGrid');
   const openAllAlbumBtn = document.getElementById('openAllAlbumBtn');
   const openAllAlbumText = document.getElementById('openAllAlbumText');
@@ -393,6 +396,53 @@
     if (stageId === 'all') return combined;
     return combined.filter((p) => p.stage === stageId);
   }
+
+  function renderPreGradShowcase() {
+    if (!preGradGrid || !PRE_GRAD.length) return;
+    const prePals = ['sky', 'butter', 'blush', 'mint', 'sky'];
+    preGradGrid.innerHTML = PRE_GRAD.slice(0, 5).map((item, i) => {
+      const pal = prePals[i % prePals.length];
+      const num = String(i + 1).padStart(2, '0');
+      const isHero = i === 0;
+      const mediaHtml = (item.src && item.src.trim())
+        ? `<img src="${safeImgSrc(item.src)}" alt="${escapeHTML(item.title || 'Pre-Graduation')}" loading="lazy">`
+        : `
+          <div class="pregrad-placeholder pal-${pal}">
+            <span class="pregrad-num">${num}</span>
+            <span class="pregrad-icon" aria-hidden="true">🌻</span>
+            <strong>${escapeHTML(item.title || `Pre-Graduation ${num}`)}</strong>
+            <small>Chừa sẵn cho ảnh Pre-Grad</small>
+          </div>
+        `;
+      return `
+        <button type="button" class="pregrad-slot${isHero ? ' is-hero' : ''}" data-pre-idx="${i}" aria-label="${escapeHTML(item.title || 'Pre-Graduation')}">
+          ${mediaHtml}
+          <span class="pregrad-slot-badge">${num}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  if (preGradGrid) {
+    preGradGrid.addEventListener('click', (e) => {
+      const slot = e.target.closest('[data-pre-idx]');
+      if (!slot) return;
+      const idx = Number(slot.dataset.preIdx || 0);
+      const list = PRE_GRAD.slice(0, 5).map((p, i) => ({
+        id: p.id || `pre-${i}`,
+        stage: 'pre',
+        src: p.src || '',
+        title: p.title || `Pre-Graduation 0${i + 1}`,
+        caption: p.caption || '',
+        date: p.date || '2026',
+        palette: 'sky'
+      }));
+      currentFiltered = list;
+      openLightbox(idx);
+    });
+  }
+
+  renderPreGradShowcase();
 
   function renderAlbumCovers() {
     if (!albumCoversGrid) return;

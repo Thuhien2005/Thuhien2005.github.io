@@ -1914,6 +1914,172 @@ a {
   flex-wrap: wrap;
 }
 
+/* ==================== 03. FEATURED PRE-GRAD (5 SLOTS) & ALBUM COVERS ==================== */
+.pregrad-spotlight {
+  max-width: 960px;
+  margin: 0 auto 42px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 248, 255, 0.9) 55%, rgba(255, 251, 235, 0.92) 100%);
+  border: 1.5px solid rgba(232, 197, 110, 0.55);
+  box-shadow: 0 22px 52px -20px rgba(27, 53, 84, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.pregrad-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.pregrad-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #EBF5FF 0%, #FFF3C4 100%);
+  border: 1px solid rgba(232, 197, 110, 0.6);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ink-900);
+  margin-bottom: 6px;
+}
+
+.pregrad-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.8vw, 34px);
+  color: var(--ink-900);
+}
+
+.pregrad-bento {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(175px, 210px));
+  gap: 14px;
+}
+
+.pregrad-slot {
+  position: relative;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(184, 221, 248, 0.65);
+  background: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -14px rgba(27, 53, 84, 0.16);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.pregrad-slot.is-hero {
+  grid-row: 1 / span 2;
+  border-color: rgba(232, 197, 110, 0.78);
+}
+
+.pregrad-slot:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -14px rgba(27, 53, 84, 0.24);
+}
+
+.pregrad-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.pregrad-slot:hover img {
+  transform: scale(1.04);
+}
+
+.pregrad-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 14px;
+  text-align: center;
+}
+
+.pregrad-placeholder.pal-sky { background: linear-gradient(145deg, #DCEEFF 0%, #F2F8FF 100%); }
+.pregrad-placeholder.pal-butter { background: linear-gradient(145deg, #FEF3C7 0%, #FFFDF2 100%); }
+.pregrad-placeholder.pal-blush { background: linear-gradient(145deg, #FDE7EE 0%, #FFF7FA 100%); }
+.pregrad-placeholder.pal-mint { background: linear-gradient(145deg, #DEF7EC 0%, #F4FDF8 100%); }
+
+.pregrad-num {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(27, 53, 84, 0.35);
+}
+
+.pregrad-icon {
+  font-size: 28px;
+}
+
+.pregrad-placeholder strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink-900);
+}
+
+.pregrad-placeholder small {
+  font-size: 10.5px;
+  color: var(--ink-500);
+}
+
+.pregrad-slot-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.album-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.album-subhead span {
+  flex: 1;
+  max-width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139, 196, 240, 0.8), transparent);
+}
+
+.album-subhead strong {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ink-400);
+}
+
+@media (max-width: 780px) {
+  .pregrad-bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 260px 150px 150px;
+    gap: 10px;
+  }
+  .pregrad-slot.is-hero {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
 /* ==================== 03. ALBUM COVER CARDS & FULL ALBUM MODAL ==================== */
 .album-covers-grid {
   display: grid;
