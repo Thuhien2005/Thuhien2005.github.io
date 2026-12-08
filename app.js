@@ -191,131 +191,12 @@
     }).join('');
   }
 
-  /* -------------------- 2. AUDIO ENGINE (CHIME + MUSIC BOX), COVER OVERLAY & CONFETTI -------------------- */
+  /* -------------------- 2. COVER OVERLAY & MULTI-SHAPE CONFETTI -------------------- */
   const coverOverlay = document.getElementById('coverOverlay');
   const openInviteBtn = document.getElementById('openInviteBtn');
-  const musicToggleBtn = document.getElementById('musicToggleBtn');
-  const MUSIC_URL = (CFG.MUSIC_URL || '').trim();
-
-  let audioCtx = null;
-  let bgmAudio = null;
-  let musicPlaying = false;
-  let melodyTimer = null;
-  let melodyStep = 0;
-
-  // Soft graduation music-box melody notes (Hz) — gentle C major / A minor pastel progression
-  const MELODY_NOTES = [
-    523.25, 659.25, 783.99, 987.77, 880.0, 783.99, 659.25, 587.33,
-    440.0, 523.25, 659.25, 880.0, 783.99, 659.25, 523.25, 587.33,
-    349.23, 440.0, 523.25, 659.25, 587.33, 523.25, 493.88, 587.33,
-    392.0, 493.88, 587.33, 783.99, 659.25, 587.33, 523.25, 0
-  ];
-
-  function ensureAudioCtx() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    return audioCtx;
-  }
-
-  function playTone(freq, startOffset, duration, volume = 0.06, type = 'sine') {
-    const ctx = ensureAudioCtx();
-    if (!ctx || !freq) return;
-    const now = ctx.currentTime + startOffset;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.05);
-  }
-
-  function playOpenChime() {
-    // Sparkling crystal arpeggio (Cmaj9) on opening the invitation
-    const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
-    notes.forEach((n, i) => {
-      playTone(n, i * 0.075, 0.9, 0.065, 'sine');
-      playTone(n * 2, i * 0.075, 0.45, 0.018, 'triangle');
-    });
-  }
 
   function playSuccessChime() {
-    [659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, i * 0.09, 0.6, 0.055, 'sine'));
-  }
-
-  function updateMusicBtn() {
-    if (!musicToggleBtn) return;
-    musicToggleBtn.classList.toggle('is-playing', musicPlaying);
-    musicToggleBtn.setAttribute('aria-pressed', String(musicPlaying));
-    musicToggleBtn.title = musicPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền';
-  }
-
-  function startBuiltInMelody() {
-    const ctx = ensureAudioCtx();
-    if (!ctx) return;
-    musicPlaying = true;
-    updateMusicBtn();
-    clearInterval(melodyTimer);
-    melodyTimer = setInterval(() => {
-      if (!musicPlaying) return;
-      const freq = MELODY_NOTES[melodyStep % MELODY_NOTES.length];
-      melodyStep += 1;
-      if (freq) {
-        playTone(freq, 0, 1.05, 0.036, 'sine');
-        playTone(freq * 0.5, 0, 1.15, 0.016, 'triangle');
-      }
-    }, 560);
-  }
-
-  function startMusic() {
-    if (musicPlaying) return;
-    if (MUSIC_URL) {
-      if (!bgmAudio) {
-        bgmAudio = new Audio(encodeURI(MUSIC_URL));
-        bgmAudio.loop = true;
-        bgmAudio.volume = 0.38;
-        bgmAudio.addEventListener('error', () => {
-          bgmAudio = null;
-          startBuiltInMelody();
-        }, { once: true });
-      }
-      bgmAudio.play().then(() => {
-        musicPlaying = true;
-        updateMusicBtn();
-      }).catch(() => {
-        startBuiltInMelody();
-      });
-      return;
-    }
-    startBuiltInMelody();
-  }
-
-  function stopMusic() {
-    musicPlaying = false;
-    clearInterval(melodyTimer);
-    melodyTimer = null;
-    if (bgmAudio) {
-      bgmAudio.pause();
-    }
-    updateMusicBtn();
-  }
-
-  if (musicToggleBtn) {
-    musicToggleBtn.addEventListener('click', () => {
-      if (musicPlaying) {
-        stopMusic();
-        showToast('Đã tắt nhạc nền 🔇');
-      } else {
-        startMusic();
-        showToast('Đang phát giai điệu nhẹ nhàng 🎵');
-      }
-    });
+    // Silent mode (effects only)
   }
 
   function launchConfetti(count = 64) {
@@ -391,8 +272,6 @@
   function openInvitation() {
     if (!coverOverlay) return;
     window.scrollTo(0, 0);
-    playOpenChime();
-    setTimeout(startMusic, 420);
     coverOverlay.classList.add('is-hidden');
     document.body.classList.remove('cover-locked');
     launchConfetti(68);

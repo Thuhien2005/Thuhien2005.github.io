@@ -9,10 +9,6 @@ window.GRAD_CONFIG = {
   // Nếu để trống, lời chúc sẽ lưu tạm trên trình duyệt của người xem.
   API_URL: "https://script.google.com/macros/s/AKfycbxaklDhuUk9EQEW9U2B9BGt_zoaSLQXkz_oWZkGrBLvBzkTVIDXFNLydoAj368-2ObLuQ/exec",
 
-  // Nhạc nền khi mở thiệp: chép file "Thanh Xuân không lời" vào e:\GRAD\audio\thanh-xuan.mp3 là tự phát!
-  // Nếu chưa chép file MP3 vào thư mục audio/, web sẽ tự phát giai điệu piano hộp nhạc dịu nhẹ thay thế.
-  MUSIC_URL: "audio/thanh-xuan.mp3",
-
   // Ảnh lồng vào thiệp mời, ảnh đại diện & logo trường UTH
   // Cách dùng: chép ảnh vào thư mục `images/` rồi điền tên file vào đây!
   MEDIA: {
