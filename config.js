@@ -323,6 +323,16 @@ window.GRAD_CONFIG = {
     "palette": "sky"
   },
   {
+    "id": "hb-15",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-15.jpg",
+    "title": "Học & Bạn bè #15",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "sky"
+  },
+  {
     "id": "hb-02",
     "stage": "campus",
     "src": "images/album/hoc-va-ban-be/hb-02.jpg",
@@ -343,6 +353,16 @@ window.GRAD_CONFIG = {
     "palette": "sky"
   },
   {
+    "id": "hb-09",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-09.jpg",
+    "title": "Học & Bạn bè #09",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "sky"
+  },
+  {
     "id": "hb-04",
     "stage": "campus",
     "src": "images/album/hoc-va-ban-be/hb-04.jpg",
@@ -350,6 +370,16 @@ window.GRAD_CONFIG = {
     "caption": "",
     "date": "2023 – 2026",
     "aspect": "landscape",
+    "palette": "sky"
+  },
+  {
+    "id": "hb-12",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-12.jpg",
+    "title": "Học & Bạn bè #12",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
     "palette": "sky"
   },
   {
@@ -393,30 +423,10 @@ window.GRAD_CONFIG = {
     "palette": "sky"
   },
   {
-    "id": "hb-09",
-    "stage": "campus",
-    "src": "images/album/hoc-va-ban-be/hb-09.jpg",
-    "title": "Học & Bạn bè #09",
-    "caption": "",
-    "date": "2023 – 2026",
-    "aspect": "portrait",
-    "palette": "sky"
-  },
-  {
     "id": "hb-10",
     "stage": "campus",
     "src": "images/album/hoc-va-ban-be/hb-10.jpg",
     "title": "Học & Bạn bè #10",
-    "caption": "",
-    "date": "2023 – 2026",
-    "aspect": "portrait",
-    "palette": "sky"
-  },
-  {
-    "id": "hb-12",
-    "stage": "campus",
-    "src": "images/album/hoc-va-ban-be/hb-12.jpg",
-    "title": "Học & Bạn bè #12",
     "caption": "",
     "date": "2023 – 2026",
     "aspect": "portrait",
@@ -440,16 +450,6 @@ window.GRAD_CONFIG = {
     "caption": "",
     "date": "2023 – 2026",
     "aspect": "portrait",
-    "palette": "sky"
-  },
-  {
-    "id": "hb-15",
-    "stage": "campus",
-    "src": "images/album/hoc-va-ban-be/hb-15.jpg",
-    "title": "Học & Bạn bè #15",
-    "caption": "",
-    "date": "2023 – 2026",
-    "aspect": "landscape",
     "palette": "sky"
   },
   {
@@ -477,16 +477,6 @@ window.GRAD_CONFIG = {
     "stage": "club",
     "src": "images/album/vui-choi-clb/clb-18.jpg",
     "title": "Vui chơi CLB #18",
-    "caption": "",
-    "date": "2023 – 2026",
-    "aspect": "portrait",
-    "palette": "blush"
-  },
-  {
-    "id": "clb-01",
-    "stage": "club",
-    "src": "images/album/vui-choi-clb/clb-01.jpg",
-    "title": "Vui chơi CLB #01",
     "caption": "",
     "date": "2023 – 2026",
     "aspect": "portrait",
@@ -567,6 +557,16 @@ window.GRAD_CONFIG = {
     "stage": "club",
     "src": "images/album/vui-choi-clb/clb-09.jpg",
     "title": "Vui chơi CLB #09",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
+  },
+  {
+    "id": "clb-01",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-01.jpg",
+    "title": "Vui chơi CLB #01",
     "caption": "",
     "date": "2023 – 2026",
     "aspect": "portrait",
