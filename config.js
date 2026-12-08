@@ -223,6 +223,16 @@ window.GRAD_CONFIG = {
 
   PHOTOS: [
   {
+    "id": "da-05",
+    "stage": "honors",
+    "src": "images/album/dau-an/da-05.jpg",
+    "title": "Dấu ấn #05",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "butter"
+  },
+  {
     "id": "da-01",
     "stage": "honors",
     "src": "images/album/dau-an/da-01.jpg",
@@ -263,16 +273,6 @@ window.GRAD_CONFIG = {
     "palette": "butter"
   },
   {
-    "id": "da-05",
-    "stage": "honors",
-    "src": "images/album/dau-an/da-05.jpg",
-    "title": "Dấu ấn #05",
-    "caption": "",
-    "date": "2023 – 2026",
-    "aspect": "portrait",
-    "palette": "butter"
-  },
-  {
     "id": "da-06",
     "stage": "honors",
     "src": "images/album/dau-an/da-06.jpg",
@@ -301,6 +301,16 @@ window.GRAD_CONFIG = {
     "date": "2023 – 2026",
     "aspect": "portrait",
     "palette": "butter"
+  },
+  {
+    "id": "hb-11",
+    "stage": "campus",
+    "src": "images/album/hoc-va-ban-be/hb-11.jpg",
+    "title": "Học & Bạn bè #11",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "landscape",
+    "palette": "sky"
   },
   {
     "id": "hb-01",
@@ -403,16 +413,6 @@ window.GRAD_CONFIG = {
     "palette": "sky"
   },
   {
-    "id": "hb-11",
-    "stage": "campus",
-    "src": "images/album/hoc-va-ban-be/hb-11.jpg",
-    "title": "Học & Bạn bè #11",
-    "caption": "",
-    "date": "2023 – 2026",
-    "aspect": "landscape",
-    "palette": "sky"
-  },
-  {
     "id": "hb-12",
     "stage": "campus",
     "src": "images/album/hoc-va-ban-be/hb-12.jpg",
@@ -471,6 +471,16 @@ window.GRAD_CONFIG = {
     "date": "2023 – 2026",
     "aspect": "portrait",
     "palette": "sky"
+  },
+  {
+    "id": "clb-18",
+    "stage": "club",
+    "src": "images/album/vui-choi-clb/clb-18.jpg",
+    "title": "Vui chơi CLB #18",
+    "caption": "",
+    "date": "2023 – 2026",
+    "aspect": "portrait",
+    "palette": "blush"
   },
   {
     "id": "clb-01",
@@ -640,16 +650,6 @@ window.GRAD_CONFIG = {
     "caption": "",
     "date": "2023 – 2026",
     "aspect": "landscape",
-    "palette": "blush"
-  },
-  {
-    "id": "clb-18",
-    "stage": "club",
-    "src": "images/album/vui-choi-clb/clb-18.jpg",
-    "title": "Vui chơi CLB #18",
-    "caption": "",
-    "date": "2023 – 2026",
-    "aspect": "portrait",
     "palette": "blush"
   },
   {
