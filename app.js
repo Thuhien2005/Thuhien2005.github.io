@@ -677,11 +677,11 @@
     const stageName = getStageLabel(photo.stage);
     const icon = STAGE_ICONS[photo.stage] || '✨';
 
-    if (lbStageBadge) lbStageBadge.textContent = stageName;
+    if (lbStageBadge) lbStageBadge.textContent = icon;
     if (lbCounter) lbCounter.textContent = `${lbIndex + 1} / ${currentFiltered.length}`;
-    if (lbTitle) lbTitle.textContent = photo.title || '';
+    if (lbTitle) lbTitle.textContent = (photo.stage === 'guest' && photo.title) ? photo.title : '';
     if (lbCaption) lbCaption.textContent = photo.caption || '';
-    if (lbDate) lbDate.textContent = photo.date || '';
+    if (lbDate) lbDate.textContent = (photo.stage === 'guest' && photo.date) ? photo.date : '';
 
     if (lbContent) {
       if (photo.src) {
