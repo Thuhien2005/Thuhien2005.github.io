@@ -545,14 +545,17 @@
     stageTabsEl.innerHTML = STAGES.map((st) => {
       const count = getFilteredPhotos(st.id).length;
       const isActive = st.id === activeStage;
+      const icon = st.id === 'all' ? '✨' : (STAGE_ICONS[st.id] || '✨');
       return `
         <button
           type="button"
           class="stage-tab${isActive ? ' active' : ''}"
           role="tab"
           aria-selected="${isActive}"
+          title="${escapeHTML(st.label)}"
+          aria-label="${escapeHTML(st.label)} (${count} ảnh)"
           data-stage="${escapeHTML(st.id)}">
-          <span>${escapeHTML(st.label)}</span>
+          <span aria-hidden="true">${icon}</span>
           <span class="tab-count">${count}</span>
         </button>
       `;
