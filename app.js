@@ -191,11 +191,134 @@
     }).join('');
   }
 
-  /* -------------------- 2. COVER OVERLAY & CONFETTI -------------------- */
+  /* -------------------- 2. AUDIO ENGINE (CHIME + MUSIC BOX), COVER OVERLAY & CONFETTI -------------------- */
   const coverOverlay = document.getElementById('coverOverlay');
   const openInviteBtn = document.getElementById('openInviteBtn');
+  const musicToggleBtn = document.getElementById('musicToggleBtn');
+  const MUSIC_URL = (CFG.MUSIC_URL || '').trim();
 
-  function launchConfetti(count = 48) {
+  let audioCtx = null;
+  let bgmAudio = null;
+  let musicPlaying = false;
+  let melodyTimer = null;
+  let melodyStep = 0;
+
+  // Soft graduation music-box melody notes (Hz) — gentle C major / A minor pastel progression
+  const MELODY_NOTES = [
+    523.25, 659.25, 783.99, 987.77, 880.0, 783.99, 659.25, 587.33,
+    440.0, 523.25, 659.25, 880.0, 783.99, 659.25, 523.25, 587.33,
+    349.23, 440.0, 523.25, 659.25, 587.33, 523.25, 493.88, 587.33,
+    392.0, 493.88, 587.33, 783.99, 659.25, 587.33, 523.25, 0
+  ];
+
+  function ensureAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playTone(freq, startOffset, duration, volume = 0.06, type = 'sine') {
+    const ctx = ensureAudioCtx();
+    if (!ctx || !freq) return;
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  function playOpenChime() {
+    // Sparkling crystal arpeggio (Cmaj9) on opening the invitation
+    const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+    notes.forEach((n, i) => {
+      playTone(n, i * 0.075, 0.9, 0.065, 'sine');
+      playTone(n * 2, i * 0.075, 0.45, 0.018, 'triangle');
+    });
+  }
+
+  function playSuccessChime() {
+    [659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, i * 0.09, 0.6, 0.055, 'sine'));
+  }
+
+  function updateMusicBtn() {
+    if (!musicToggleBtn) return;
+    musicToggleBtn.classList.toggle('is-playing', musicPlaying);
+    musicToggleBtn.setAttribute('aria-pressed', String(musicPlaying));
+    musicToggleBtn.title = musicPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền';
+  }
+
+  function startBuiltInMelody() {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    musicPlaying = true;
+    updateMusicBtn();
+    clearInterval(melodyTimer);
+    melodyTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      const freq = MELODY_NOTES[melodyStep % MELODY_NOTES.length];
+      melodyStep += 1;
+      if (freq) {
+        playTone(freq, 0, 1.05, 0.036, 'sine');
+        playTone(freq * 0.5, 0, 1.15, 0.016, 'triangle');
+      }
+    }, 560);
+  }
+
+  function startMusic() {
+    if (musicPlaying) return;
+    if (MUSIC_URL) {
+      if (!bgmAudio) {
+        bgmAudio = new Audio(encodeURI(MUSIC_URL));
+        bgmAudio.loop = true;
+        bgmAudio.volume = 0.38;
+        bgmAudio.addEventListener('error', () => {
+          bgmAudio = null;
+          startBuiltInMelody();
+        }, { once: true });
+      }
+      bgmAudio.play().then(() => {
+        musicPlaying = true;
+        updateMusicBtn();
+      }).catch(() => {
+        startBuiltInMelody();
+      });
+      return;
+    }
+    startBuiltInMelody();
+  }
+
+  function stopMusic() {
+    musicPlaying = false;
+    clearInterval(melodyTimer);
+    melodyTimer = null;
+    if (bgmAudio) {
+      bgmAudio.pause();
+    }
+    updateMusicBtn();
+  }
+
+  if (musicToggleBtn) {
+    musicToggleBtn.addEventListener('click', () => {
+      if (musicPlaying) {
+        stopMusic();
+        showToast('Đã tắt nhạc nền 🔇');
+      } else {
+        startMusic();
+        showToast('Đang phát giai điệu nhẹ nhàng 🎵');
+      }
+    });
+  }
+
+  function launchConfetti(count = 64) {
     const canvas = document.getElementById('confettiCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -204,17 +327,19 @@
     canvas.height = window.innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const colors = ['#8BC4F0', '#F6D365', '#B8DDF8', '#FEF0B2', '#4A8CC7', '#FFFFFF'];
+    const colors = ['#8BC4F0', '#F6D365', '#B8DDF8', '#FEF0B2', '#F8C6D6', '#A7E8C9', '#FFFFFF'];
+    const shapes = ['rect', 'circle', 'star'];
     const particles = Array.from({ length: count }, () => ({
       x: Math.random() * window.innerWidth,
-      y: -20 - Math.random() * 140,
-      w: 6 + Math.random() * 6,
+      y: -20 - Math.random() * 180,
+      w: 6 + Math.random() * 7,
       h: 4 + Math.random() * 6,
-      vx: (Math.random() - 0.5) * 2.4,
-      vy: 2.2 + Math.random() * 3.2,
+      vx: (Math.random() - 0.5) * 2.8,
+      vy: 2.0 + Math.random() * 3.4,
       rot: Math.random() * Math.PI * 2,
       vrot: (Math.random() - 0.5) * 0.14,
       color: colors[Math.floor(Math.random() * colors.length)],
+      shape: shapes[Math.floor(Math.random() * shapes.length)],
       alpha: 1
     }));
 
@@ -224,10 +349,10 @@
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       let alive = false;
       for (const p of particles) {
-        p.x += p.vx;
+        p.x += p.vx + Math.sin(frames * 0.04 + p.rot) * 0.45;
         p.y += p.vy;
         p.rot += p.vrot;
-        if (frames > 70) p.alpha -= 0.016;
+        if (frames > 85) p.alpha -= 0.014;
         if (p.alpha > 0 && p.y < window.innerHeight + 30) {
           alive = true;
           ctx.save();
@@ -235,11 +360,26 @@
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'star') {
+            ctx.beginPath();
+            const r = p.w * 0.65;
+            ctx.moveTo(0, -r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, r);
+            ctx.quadraticCurveTo(0, 0, -r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -r);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
           ctx.restore();
         }
       }
-      if (alive && frames < 160) {
+      if (alive && frames < 190) {
         requestAnimationFrame(tick);
       } else {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -251,9 +391,11 @@
   function openInvitation() {
     if (!coverOverlay) return;
     window.scrollTo(0, 0);
+    playOpenChime();
+    setTimeout(startMusic, 420);
     coverOverlay.classList.add('is-hidden');
     document.body.classList.remove('cover-locked');
-    launchConfetti(42);
+    launchConfetti(68);
     setTimeout(() => {
       coverOverlay.setAttribute('hidden', '');
     }, 580);
@@ -539,7 +681,11 @@
   }
 
   function renderGallery() {
-    currentFiltered = getFilteredPhotos(activeStage);
+    const rawList = getFilteredPhotos(activeStage);
+    const portraitItems = rawList.filter((p) => p.aspect !== 'landscape');
+    const landscapeItems = rawList.filter((p) => p.aspect === 'landscape');
+    currentFiltered = [...portraitItems, ...landscapeItems];
+
     const stageObj = STAGES.find((s) => s.id === activeStage) || {};
     if (albumModalTitle) albumModalTitle.textContent = stageObj.label || 'Album kỷ niệm';
     if (stageSubtitleEl) stageSubtitleEl.textContent = stageObj.subtitle || '';
@@ -549,21 +695,25 @@
     if (!galleryGridEl) return;
 
     if (!slice.length) {
-      galleryGridEl.innerHTML = `<p class="wish-empty" style="grid-column:1/-1;">Chặng này đang chờ thêm ảnh mới từ Hiền &amp; bạn bè ✨</p>`;
+      galleryGridEl.innerHTML = `<p class="wish-empty">Chặng này đang chờ thêm ảnh mới từ Hiền &amp; bạn bè ✨</p>`;
       if (galleryMoreWrap) galleryMoreWrap.hidden = true;
       return;
     }
 
-    galleryGridEl.innerHTML = slice.map((photo, idx) => {
-      const aspectCycle = ['portrait', 'tall', 'square', 'portrait', 'tall', 'landscape'];
-      const aspectKey = photo.aspect || aspectCycle[idx % aspectCycle.length];
+    const tapeColors = ['tape-sky', 'tape-butter', 'tape-blush', 'tape-mint'];
+
+    function buildPhotoCard(photo, globalIdx) {
+      const aspectKey = photo.aspect === 'landscape' ? 'landscape' : 'portrait';
       const palClass = `pal-${photo.palette || 'sky'}`;
+      const tapeClass = tapeColors[globalIdx % tapeColors.length];
       const stageName = getStageLabel(photo.stage);
       const icon = STAGE_ICONS[photo.stage] || '✨';
-      const num = String(idx + 1).padStart(2, '0');
+      const num = String(globalIdx + 1).padStart(2, '0');
+      const swayDelay = ((globalIdx * 0.65) % 4.5).toFixed(2);
+      const swayDur = (5.2 + (globalIdx % 4) * 0.7).toFixed(1);
 
       const mediaInner = photo.src
-        ? `<img src="${safeImgSrc(photo.src)}" alt="${escapeHTML(photo.title)}" loading="lazy">`
+        ? `<img src="${safeImgSrc(photo.src)}" alt="${escapeHTML(photo.title || 'Ảnh kỷ niệm')}" loading="lazy">`
         : `
           <div class="photo-art ${palClass}">
             <div class="art-top">
@@ -572,27 +722,35 @@
             </div>
             <div class="art-center">
               <span class="art-icon" aria-hidden="true">${icon}</span>
-              <span class="art-hint">Thêm ảnh trong config.js</span>
             </div>
           </div>
         `;
 
       return `
-        <button type="button" class="photo-item" data-index="${idx}" aria-label="Xem ảnh: ${escapeHTML(photo.title)}">
-          <div class="photo-media aspect-${escapeHTML(aspectKey)}">
+        <button type="button" class="photo-item photo-only taped-photo ${tapeClass}" data-index="${globalIdx}" style="--sway-delay:-${swayDelay}s;--sway-dur:${swayDur}s;" aria-label="Xem ảnh phóng to">
+          <div class="photo-media aspect-${aspectKey}">
             ${mediaInner}
             <span class="photo-zoom-hint" aria-hidden="true">⤢</span>
           </div>
-          <div class="photo-meta">
-            <div class="photo-meta-row">
-              <h3>${escapeHTML(photo.title)}</h3>
-              <time>${escapeHTML(photo.date || '')}</time>
-            </div>
-            <p>${escapeHTML(photo.caption || '')}</p>
-          </div>
         </button>
       `;
-    }).join('');
+    }
+
+    const slicePortraits = [];
+    const sliceLandscapes = [];
+    slice.forEach((photo, idx) => {
+      if (photo.aspect === 'landscape') sliceLandscapes.push({ photo, idx });
+      else slicePortraits.push({ photo, idx });
+    });
+
+    let html = '';
+    if (slicePortraits.length) {
+      html += `<div class="album-group album-group-portrait">${slicePortraits.map((x) => buildPhotoCard(x.photo, x.idx)).join('')}</div>`;
+    }
+    if (sliceLandscapes.length) {
+      html += `<div class="album-group album-group-landscape">${sliceLandscapes.map((x) => buildPhotoCard(x.photo, x.idx)).join('')}</div>`;
+    }
+    galleryGridEl.innerHTML = html;
 
     if (galleryMoreWrap) {
       galleryMoreWrap.hidden = currentFiltered.length <= visibleLimit;
@@ -979,7 +1137,8 @@
         renderAlbumCovers();
         renderStageTabs();
         renderGallery();
-        launchConfetti(38);
+        launchConfetti(48);
+        playSuccessChime();
         showToast('Đã lưu ảnh vào Album kỷ niệm 📸');
 
         clearSelectedPhoto();
@@ -1179,7 +1338,8 @@
           if (formStatus) formStatus.textContent = 'Đã lưu lời chúc trên thiết bị này! Kết nối Google Sheets để đồng bộ cho mọi khách mời nhé.';
         }
 
-        launchConfetti(36);
+        launchConfetti(48);
+        playSuccessChime();
         showToast('Đã gửi lời chúc thành công 🎓');
         wishForm.reset();
         if (rawGuest && senderInput) senderInput.value = rawGuest;
