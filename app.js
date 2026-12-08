@@ -15,12 +15,10 @@
   const LOCAL_KEY = 'thuhien-grad-wishes-v2';
 
   const STAGE_ICONS = {
-    campus: '🏛️',
-    club: '🎉',
-    friends: '📸',
-    guest: '📷',
+    campus: '🌸',
+    honors: '🏆',
     pre: '🌻',
-    graduation: '🎓'
+    guest: '📷'
   };
 
   /* -------------------- HELPERS -------------------- */
@@ -424,15 +422,10 @@
         <button type="button" class="album-cover-card cover-theme-${pal}" data-open-stage="${escapeHTML(st.id)}">
           <div class="album-cover-media">
             ${coverMedia}
-            <span class="album-count-pill">📸 ${items.length} ảnh</span>
+            <span class="album-count-pill">${icon} ${items.length}</span>
           </div>
-          <div class="album-cover-body">
-            <div class="album-cover-top">
-              <span class="album-step-num">CHẶNG ${num}</span>
-              <span class="album-open-cta">Xem album ↗</span>
-            </div>
-            <h3>${escapeHTML(st.label)}</h3>
-            <p>${escapeHTML(st.subtitle || '')}</p>
+          <div class="album-cover-body album-cover-compact">
+            <h3><span class="album-title-icon" aria-hidden="true">${icon}</span> ${escapeHTML(st.label)}</h3>
           </div>
         </button>
       `;
@@ -499,6 +492,12 @@
 
     const slice = currentFiltered.slice(0, visibleLimit);
     if (!galleryGridEl) return;
+
+    if (!slice.length) {
+      galleryGridEl.innerHTML = `<p class="wish-empty" style="grid-column:1/-1;">Chặng này đang chờ thêm ảnh mới từ Hiền &amp; bạn bè ✨</p>`;
+      if (galleryMoreWrap) galleryMoreWrap.hidden = true;
+      return;
+    }
 
     galleryGridEl.innerHTML = slice.map((photo, idx) => {
       const aspectCycle = ['portrait', 'tall', 'square', 'portrait', 'tall', 'landscape'];

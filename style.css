@@ -2051,6 +2051,25 @@ a {
   padding: 12px 8px 14px;
 }
 
+.album-cover-body.album-cover-compact {
+  padding: 12px 8px 13px;
+  text-align: center;
+}
+
+.album-cover-body.album-cover-compact h3 {
+  margin: 0;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.album-title-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
 .album-cover-top {
   display: flex;
   align-items: center;

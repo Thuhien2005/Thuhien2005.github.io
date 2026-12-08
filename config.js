@@ -203,29 +203,29 @@ window.GRAD_CONFIG = {
     contactNote: "Nếu cần chỉ đường khi đến sân trường, đừng ngại gọi hoặc nhắn cho Hiền nhé!"
   },
 
-  // Các giai đoạn trong Album ảnh
+  // 4 chặng trong Album ảnh (gọn gàng với icon, chừa sẵn chặng Pre-Graduation & Ảnh từ khách mời)
   GALLERY_STAGES: [
-    { id: "all", label: "Tất cả khoảnh khắc", subtitle: "Trọn vẹn hành trình thanh xuân tại UTH" },
-    { id: "campus", label: "Ngày đi học", subtitle: "Giảng đường, học tập & dấu ấn sinh viên UTH" },
-    { id: "club", label: "Vui chơi & CLB", subtitle: "Những hoạt động sôi nổi & khoảnh khắc tuổi trẻ" },
-    { id: "friends", label: "Bạn bè & Kỷ niệm", subtitle: "Những người đồng hành làm thanh xuân rực rỡ hơn" },
+    { id: "all", label: "Tất cả", subtitle: "Trọn vẹn khoảnh khắc thanh xuân của Thu Hiền" },
+    { id: "campus", label: "Thanh xuân & Kỷ niệm", subtitle: "Những ngày đi học, du lịch & khoảnh khắc đáng nhớ" },
+    { id: "honors", label: "Dấu ấn & Vinh danh", subtitle: "SV5T, giấy khen & những thành quả đáng tự hào" },
+    { id: "pre", label: "Pre-Graduation", subtitle: "Sắp cập nhật bộ ảnh Pre-Graduation của Hiền" },
     { id: "guest", label: "Ảnh từ khách mời", subtitle: "Khoảnh khắc chụp cùng Hiền do bạn bè gửi trực tiếp" }
   ],
 
   /**
    * DANH SÁCH ẢNH — Có thể thêm bao nhiêu ảnh tùy thích!
    * Cách thêm ảnh thật:
-   * 1. Bỏ file ảnh vào thư mục `images/` (ví dụ: `images/ban-be-1.jpg`).
-   * 2. Điền đường dẫn vào trường `src`, ví dụ: src: "images/ban-be-1.jpg".
+   * 1. Bỏ file ảnh vào thư mục `images/` (ví dụ: `images/sv5t-1.jpg`).
+   * 2. Thêm 1 khối vào mảng PHOTOS bên dưới với `stage` là "campus" | "honors" | "pre" | "guest".
    */
   PHOTOS: [
-    // --- CHẶNG 1: NGÀY ĐI HỌC ---
+    // --- CHẶNG 1: THANH XUÂN & KỶ NIỆM ---
     {
       id: "campus-1",
       stage: "campus",
       src: "images/ngay-di-hoc.jpg",
-      title: "Những ngày trên giảng đường UTH",
-      caption: "Hành trình học tập 15/09/2023 – 26/09/2026 ngành Hệ thống thông tin quản lý.",
+      title: "Nắng chiều tuổi 21",
+      caption: "Góc nắng nhẹ sau giờ học — lưu giữ những ngày sinh viên bình yên.",
       date: "2023 – 2026",
       aspect: "portrait",
       palette: "sky"
@@ -233,67 +233,57 @@ window.GRAD_CONFIG = {
     {
       id: "campus-2",
       stage: "campus",
+      src: "images/ky-niem-1.jpg",
+      title: "Sắc xanh dịu dàng",
+      caption: "Một chiều nắng đẹp cùng bó cẩm tú cầu xanh pastel.",
+      date: "2026",
+      aspect: "portrait",
+      palette: "sky"
+    },
+    {
+      id: "campus-3",
+      stage: "campus",
+      src: "images/ky-niem-2.jpg",
+      title: "Lưu giữ thanh xuân",
+      caption: "Gói ghém những khoảnh khắc trong trẻo trước thềm tốt nghiệp.",
+      date: "2026",
+      aspect: "portrait",
+      palette: "butter"
+    },
+    {
+      id: "campus-4",
+      stage: "campus",
+      src: "images/pre-1.jpg",
+      title: "Biển xanh & nắng vàng",
+      caption: "Chuyến đi nạp lại năng lượng thật rực rỡ giữa quãng đời sinh viên.",
+      date: "2025",
+      aspect: "portrait",
+      palette: "sky"
+    },
+    {
+      id: "campus-5",
+      stage: "campus",
+      src: "images/le-tot-nghiep.jpg",
+      title: "Giữa vườn hoa tím",
+      caption: "Những ngày rong chơi và tận hưởng tuổi trẻ hết mình.",
+      date: "2025",
+      aspect: "portrait",
+      palette: "blush"
+    },
+
+    // --- CHẶNG 2: DẤU ẤN & VINH DANH ---
+    {
+      id: "honors-1",
+      stage: "honors",
       src: "images/anh TH.jpg",
       title: "Sinh viên Phú Yên tiêu biểu 2026",
       caption: "Một dấu mốc tự hào cho những nỗ lực học tập và rèn luyện tại UTH.",
       date: "Tháng 10, 2026",
       aspect: "portrait",
       palette: "butter"
-    },
-
-    // --- CHẶNG 2: VUI CHƠI & CLB ---
-    {
-      id: "club-1",
-      stage: "club",
-      src: "images/ky-niem-1.jpg",
-      title: "Hoạt động & Câu lạc bộ",
-      caption: "Những ngày năng nổ tham gia hoạt động, vừa học vừa chơi hết mình.",
-      date: "2023 – 2026",
-      aspect: "portrait",
-      palette: "blush"
-    },
-    {
-      id: "club-2",
-      stage: "club",
-      src: "images/pre-1.jpg",
-      title: "Góc thanh xuân rực rỡ",
-      caption: "Lưu lại những nụ cười và năng lượng tươi trẻ thời sinh viên.",
-      date: "2024 – 2026",
-      aspect: "portrait",
-      palette: "sky"
-    },
-
-    // --- CHẶNG 3: BẠN BÈ & KỶ NIỆM ---
-    {
-      id: "friends-1",
-      stage: "friends",
-      src: "images/ky-niem-2.jpg",
-      title: "Kỷ niệm cùng bạn bè 01",
-      caption: "Cảm ơn những người bạn đã đồng hành và tạo nên một thanh xuân thật đẹp.",
-      date: "2023 – 2026",
-      aspect: "portrait",
-      palette: "butter"
-    },
-    {
-      id: "friends-2",
-      stage: "friends",
-      src: "images/ky-niem-3.jpg",
-      title: "Kỷ niệm cùng bạn bè 02",
-      caption: "Mỗi tấm ảnh là một mảnh ghép đáng quý trên chặng đường trưởng thành.",
-      date: "2023 – 2026",
-      aspect: "portrait",
-      palette: "mint"
-    },
-    {
-      id: "friends-3",
-      stage: "friends",
-      src: "images/le-tot-nghiep.jpg",
-      title: "Lưu giữ thanh xuân",
-      caption: "Khép lại quãng đời sinh viên đầy ắp tiếng cười bên nhau.",
-      date: "2026",
-      aspect: "portrait",
-      palette: "sky"
     }
+
+    // --- CHẶNG 3: PRE-GRADUATION (chừa sẵn — khi có ảnh chỉ cần thêm khối { id: "pre-1", stage: "pre", src: "images/...", title: "...", caption: "...", date: "2026", aspect: "portrait", palette: "sky" } vào đây!) ---
   ],
 
   // Một vài lời chúc mở màn (chỉ hiển thị khi sổ lưu niệm chưa có lời chúc nào)
