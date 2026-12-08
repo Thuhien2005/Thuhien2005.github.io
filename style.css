@@ -2217,23 +2217,27 @@ a {
   padding: 12px 8px 14px;
 }
 
-.album-cover-body.album-cover-compact {
-  padding: 12px 8px 13px;
-  text-align: center;
-}
-
-.album-cover-body.album-cover-compact h3 {
-  margin: 0;
-  font-size: 18px;
-  display: inline-flex;
+.album-cover-body.album-cover-icon-only {
+  padding: 11px 8px 13px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
 }
 
-.album-title-icon {
-  font-size: 15px;
+.album-only-icon {
+  font-size: 22px;
   line-height: 1;
+}
+
+.album-guest-note {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sky-500);
+  line-height: 1.35;
+  text-align: center;
 }
 
 .album-cover-top {

@@ -468,14 +468,19 @@
           </div>
         `;
 
+      const guestNote = st.id === 'guest'
+        ? `<small class="album-guest-note">Bạn có thể tải ảnh lên ở đây</small>`
+        : '';
+
       return `
-        <button type="button" class="album-cover-card cover-theme-${pal}" data-open-stage="${escapeHTML(st.id)}">
+        <button type="button" class="album-cover-card cover-theme-${pal}" data-open-stage="${escapeHTML(st.id)}" title="${escapeHTML(st.label)}" aria-label="${escapeHTML(st.label)}">
           <div class="album-cover-media">
             ${coverMedia}
             <span class="album-count-pill">${icon} ${items.length}</span>
           </div>
-          <div class="album-cover-body album-cover-compact">
-            <h3><span class="album-title-icon" aria-hidden="true">${icon}</span> ${escapeHTML(st.label)}</h3>
+          <div class="album-cover-body album-cover-icon-only">
+            <span class="album-only-icon" aria-hidden="true">${icon}</span>
+            ${guestNote}
           </div>
         </button>
       `;
