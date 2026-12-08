@@ -516,6 +516,7 @@
     renderGallery();
     albumModal.hidden = false;
     document.body.classList.add('lightbox-open');
+    if (API) loadGuestPhotos(true);
   }
 
   function closeAlbumModal() {
@@ -934,27 +935,57 @@
     }
   }
 
-  async function loadGuestPhotos() {
+  let lastPhotoSignature = '';
+
+  async function loadGuestPhotos(isAutoSync = false) {
     if (API) {
       try {
         const sep = API.includes('?') ? '&' : '?';
-        const res = await fetch(`${API}${sep}action=photos`);
+        const res = await fetch(`${API}${sep}action=photos&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (data && Array.isArray(data.photos)) {
-          guestPhotos = data.photos.map(mapRemotePhoto).reverse();
-          renderAlbumCovers();
-          renderStageTabs();
-          renderGallery();
+          const nextRemote = data.photos.map(mapRemotePhoto).reverse();
+          const nextSig = nextRemote.map((p) => p.id).join('|');
+          if (nextSig !== lastPhotoSignature) {
+            const hadBefore = lastPhotoSignature !== '';
+            const prevCount = guestPhotos.length;
+            lastPhotoSignature = nextSig;
+            guestPhotos = nextRemote;
+            renderAlbumCovers();
+            renderStageTabs();
+            renderGallery();
+            if (isAutoSync && hadBefore && nextRemote.length > prevCount) {
+              showToast('📸 Có ảnh mới vừa được gửi vào Album!');
+            }
+          }
           return;
         }
       } catch {
-        // Fallback to local guest photos
+        // Fallback to local guest photos on initial load only
+        if (isAutoSync) return;
       }
     }
-    guestPhotos = getLocalGuestPhotos();
-    renderAlbumCovers();
-    renderStageTabs();
-    renderGallery();
+    if (!isAutoSync) {
+      guestPhotos = getLocalGuestPhotos();
+      renderAlbumCovers();
+      renderStageTabs();
+      renderGallery();
+    }
+  }
+
+  // Real-time auto-sync guest photos every 15s (when tab is active) & on tab focus
+  if (API) {
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadGuestPhotos(true);
+      }
+    }, 15000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        loadGuestPhotos(true);
+      }
+    });
   }
 
   if (uploadPhotoForm) {
