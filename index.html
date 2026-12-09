@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261208f">
+  <link rel="stylesheet" href="style.css?v=20261209">
 </head>
 <body class="cover-locked">
   <!-- Ambient Pastel Background Blobs & Gentle Floating Sparkles -->
@@ -184,9 +184,7 @@
               <div class="booklet-plaque">
                 <div class="plaque-inner-border" aria-hidden="true"></div>
 
-                <div class="bk-logo-wrap" id="uthLogoSlot" title="Đại học Giao thông vận tải TP.HCM (UTH)">
-                  <span class="bk-uni-fallback">UTH · TP.HCM</span>
-                </div>
+                <div class="bk-class-badge" aria-hidden="true">🎓 CLASS OF 2026</div>
                 <p class="bk-uni-name">TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM</p>
 
                 <div class="bk-double-rule" aria-hidden="true"></div>
@@ -314,7 +312,10 @@
               </div>
               <div class="profile-item">
                 <dt>Trường đại học</dt>
-                <dd>ĐH Giao thông vận tải TP.HCM (UTH)</dd>
+                <dd>
+                  <span>ĐH Giao thông vận tải TP.HCM (UTH)</span>
+                  <span id="uthLogoAbout" class="uth-inline-logo"></span>
+                </dd>
               </div>
             </dl>
           </div>
@@ -415,7 +416,10 @@
           </div>
           <div class="map-card-body">
             <div>
-              <h4>Sân Trường Cơ sở 1 — UTH</h4>
+              <div class="map-venue-head">
+                <h4>Sân Trường Cơ sở 1 — UTH</h4>
+                <span id="uthLogoMap" class="uth-map-logo"></span>
+              </div>
               <p id="venueAddress">Số 2 Võ Oanh, Phường 25, Quận Bình Thạnh, TP. Hồ Chí Minh</p>
               <p class="map-helper-note">Khi đến cổng Cơ sở 1 (đường Võ Oanh), bạn cứ gọi hoặc nhắn cho Hiền ra đón nhé!</p>
 
@@ -782,7 +786,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261208k"></script>
-  <script src="app.js?v=20261208k"></script>
+  <script src="config.js?v=20261209"></script>
+  <script src="app.js?v=20261209"></script>
 </body>
 </html>

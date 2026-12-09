@@ -113,9 +113,13 @@
     inviteCirclePhoto.innerHTML = `<div class="gold-ring-clip"><img src="${escapeHTML(MEDIA.invitePhoto.trim())}" alt="Trần Thị Thu Hiền"></div>`;
   }
 
-  if (MEDIA.uthLogo && MEDIA.uthLogo.trim() && uthLogoSlot) {
-    const logoSrc = escapeHTML(MEDIA.uthLogo.trim());
-    uthLogoSlot.innerHTML = `<img class="bk-uth-logo" src="${logoSrc}" alt="Logo Trường Đại học Giao thông vận tải TP.HCM (UTH)">`;
+  const uthLogoAbout = document.getElementById('uthLogoAbout');
+  const uthLogoMap = document.getElementById('uthLogoMap');
+  if (MEDIA.uthLogo && MEDIA.uthLogo.trim()) {
+    const logoSrc = safeImgSrc(MEDIA.uthLogo);
+    const logoImg = `<img src="${logoSrc}" alt="Logo Trường Đại học Giao thông vận tải TP.HCM (UTH)" loading="lazy">`;
+    if (uthLogoAbout) uthLogoAbout.innerHTML = logoImg;
+    if (uthLogoMap) uthLogoMap.innerHTML = logoImg;
   }
 
   const coverAvatar = document.getElementById('coverAvatar');

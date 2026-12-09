@@ -1162,6 +1162,53 @@ a {
       calc(100% - 14.5px) 1.3px, 14.5px 1.3px);
 }
 
+.bk-class-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #EEF6FF 0%, #FFF5D2 100%);
+  border: 1px solid rgba(212, 178, 106, 0.55);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #365C82;
+  margin-bottom: 10px;
+}
+
+.uth-inline-logo {
+  display: block;
+  margin-top: 8px;
+}
+
+.uth-inline-logo img {
+  height: 22px;
+  width: auto;
+  max-width: 165px;
+  object-fit: contain;
+}
+
+.map-venue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.map-venue-head h4 {
+  margin: 0;
+}
+
+.uth-map-logo img {
+  height: 22px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+}
+
 .bk-logo-wrap {
   margin-top: 2px;
   margin-bottom: 10px;
@@ -2898,8 +2945,15 @@ a {
 
 
 @keyframes polaroidSway {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(1.6deg); }
+
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+
+  50% {
+    transform: rotate(1.6deg);
+  }
 }
 
 
@@ -2930,6 +2984,7 @@ a {
   .album-group-portrait {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .album-group-landscape {
     grid-template-columns: repeat(2, 1fr);
   }
